@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">MediFind</a>
+
+   <nav class="nav-links">
+  <a href="index.html">Home</a>
+  <a href="pages/search-results.html">Medicines</a>
+  <a href="pages/pharmacies.html">Pharmacies</a>
+  <a href="pages/about.html">About</a>
+</nav>
+
+    <a href="pages/login.html" class="btn">Login</a>
+  </div>
+</header>
+
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-text">
+        <h1>Find Medicines. Compare Prices. Find Nearby Pharmacies.</h1>
+        <p>Your trusted medicine finder in Ethiopia.</p>
+
+        <form class="search-box" action="pages/search-results.html" method="get">
+          <input type="search" name="q" placeholder="Search medicine name..." aria-label="Medicine name" required>
+
+          <select name="city" aria-label="City">
+            <option value="">All cities</option>
+            <option value="Addis Ababa">Addis Ababa</option>
+            <option value="Adama">Adama</option>
+            <option value="Bahir Dar">Bahir Dar</option>
+          </select>
+
+          <button type="submit" class="btn">Find Medicine</button>
+        </form>
+      </div>
+
+      <div class="hero-image">
+        <img src="images/hero.png" alt="Medicine pills and bottle">
+      </div>
+    </div>
+  </section>
+
+
+ <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Popular Medicines</h2>
+        <a href="pages/search-results.html">View all</a>
+      </div>
+
+      <div class="grid grid-4">
+        <a href="pages/medicine-details.html" class="card">
+          <img src="images/paracetamol.png" alt="Paracetamol">
+          <h3>Paracetamol</h3>
+          <p>From 15 ETB</p>
+        </a>
+
+        <a href="pages/medicine-details.html" class="card">
+          <img src="images/ibuprofen.png" alt="Ibuprofen">
+          <h3>Ibuprofen</h3>
+          <p>From 20 ETB</p>
+        </a>
+
+        <a href="pages/medicine-details.html" class="card">
+          <img src="images/vitamin-c.png" alt="Vitamin C">
+          <h3>Vitamin C</h3>
+          <p>From 30 ETB</p>
+        </a>
+
+        <a href="pages/medicine-details.html" class="card">
+          <img src="images/amoxicillin.png" alt="Amoxicillin">
+          <h3>Amoxicillin</h3>
+          <p>From 40 ETB</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+   <section class="section section-mint">
+    <div class="container">
+      <div class="section-head">
+        <h2>Featured Pharmacies</h2>
+        <a href="pages/pharmacies.html">View all</a>
+      </div>
+
+      <div class="grid grid-3">
+        <a href="pages/pharmacy-details.html" class="card">
+          <h3>MedPlus Pharmacy</h3>
+          <p>Bole, Addis Ababa</p>
+          <p>8:00 AM - 10:00 PM</p>
+        </a>
+
+        <a href="pages/pharmacy-details.html" class="card">
+          <h3>HealthCare Pharmacy</h3>
+          <p>Megenagna, Addis Ababa</p>
+          <p>8:00 AM - 11:00 PM</p>
+        </a>
+
+        <a href="pages/pharmacy-details.html" class="card">
+          <h3>LifeCare Pharmacy</h3>
+          <p>Piassa, Addis Ababa</p>
+          <p>8:00 AM - 9:00 PM</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+
+    <section class="section">
+    <div class="container">
+      <h2>How It Works</h2>
+
+      <div class="grid grid-3">
+        <div class="step">
+          <h3>1. Search</h3>
+          <p>Find the medicine you need.</p>
+        </div>
+
+        <div class="step">
+          <h3>2. Compare</h3>
+          <p>Check prices and availability.</p>
+        </div>
+
+        <div class="step">
+          <h3>3. Locate</h3>
+          <p>Find nearby pharmacies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <a href="index.html" class="logo">MediFind</a>
+
+    <nav class="footer-links">
+      <a href="pages/about.html">About</a>
+      <a href="pages/help.html">Help</a>
+      <a href="pages/contact.html">Contact</a>
+    </nav>
+
+    <p>&copy; 2026 MediFind. Prices and availability are for information only.</p>
+  </div>
+</footer>
+
+</body>
+</html>
