@@ -3,44 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - MediFind</title>
+  <title>Manage Pharmacies - MediFind</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="container">
+  <div class="dashboard">
+
+    <aside class="sidebar">
       <a href="../index.html" class="logo">MediFind</a>
 
-      <nav class="nav-links">
-        <a href="../index.html">Home</a>
-        <a href="search-results.html">Medicines</a>
-        <a href="pharmacies.html">Pharmacies</a>
-        <a href="about.html">About</a>
+      <nav class="sidebar-links">
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="manage-pharmacies.html" class="active">Manage Pharmacies</a>
+        <a href="manage-users.html">Manage Users</a>
+        <a href="login.html">Logout</a>
       </nav>
+    </aside>
 
-      <a href="login.html" class="btn">Login</a>
-    </div>
-  </header>
+    <main class="dash-main">
+      <div class="dash-top">
+        <h1>Manage Pharmacies</h1>
+        <p>Add, edit, or remove pharmacies.</p>
+      </div>
 
-  <main>
-    <!-- page content -->
-  </main>
+      <!-- add pharmacy form -->
+      <div class="dash-box">
+        <h2>Add Pharmacy</h2>
 
-  <footer class="footer">
-    <div class="container">
-      <a href="../index.html" class="logo">MediFind</a>
+        <form class="dash-form">
+          <div class="form-row">
+            <label for="name">Pharmacy name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. MedPlus Pharmacy" required>
+          </div>
 
-      <nav class="footer-links">
-        <a href="about.html">About</a>
-        <a href="help.html">Help</a>
-        <a href="contact.html">Contact</a>
-      </nav>
+          <div class="form-row">
+            <label for="city">City</label>
+            <select id="city" name="city">
+              <option value="Addis Ababa">Addis Ababa</option>
+              <option value="Adama">Adama</option>
+              <option value="Bahir Dar">Bahir Dar</option>
+            </select>
+          </div>
 
-      <p>&copy; 2026 MediFind. Prices and availability are for information only.</p>
-    </div>
-  </footer>
+          <div class="form-row">
+            <label for="area">Area</label>
+            <input type="text" id="area" name="area" placeholder="e.g. Bole" required>
+          </div>
 
-  <script src="../js/main.js"></script>
+          <div class="form-row">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" placeholder="e.g. +251 911 234567">
+          </div>
+
+          <div class="form-row">
+            <label for="hours">Opening hours</label>
+            <input type="text" id="hours" name="hours" placeholder="e.g. 8:00 AM - 10:00 PM">
+          </div>
+
+          <button type="submit" class="btn">Add Pharmacy</button>
+        </form>
+      </div>
+
+      <!-- pharmacy list -->
+      <div class="dash-box">
+        <h2>All Pharmacies</h2>
+
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Pharmacy</th>
+                <th>City</th>
+                <th>Area</th>
+                <th>Phone</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>MedPlus Pharmacy</td>
+                <td>Addis Ababa</td>
+                <td>Bole</td>
+                <td>+251 911 234567</td>
+                <td>
+                  <button class="small-btn">Edit</button>
+                  <button class="small-btn delete-btn">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <td>HealthCare Pharmacy</td>
+                <td>Addis Ababa</td>
+                <td>Megenagna</td>
+                <td>+251 911 765432</td>
+                <td>
+                  <button class="small-btn">Edit</button>
+                  <button class="small-btn delete-btn">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <td>LifeCare Pharmacy</td>
+                <td>Adama</td>
+                <td>Piassa</td>
+                <td>+251 911 987654</td>
+                <td>
+                  <button class="small-btn">Edit</button>
+                  <button class="small-btn delete-btn">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
 </body>
 </html>
