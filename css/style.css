@@ -597,6 +597,19 @@ a {
 }
 
 
+
+/* page title banner (inner pages) */
+.page-title {
+  background-color: #e3f4f4;
+  padding: 40px 0;
+}
+
+.page-title p {
+  font-size: 18px;
+}
+
+
+
 /* footer */
 .footer {
   background-color: #0b5560;

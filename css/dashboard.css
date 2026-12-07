@@ -1,0 +1,182 @@
+/* dashboard pages for the admin and pharmacy */
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* sidebar */
+.sidebar {
+  width: 230px;
+  background-color: #0b5560;
+  padding: 25px 20px;
+}
+
+.sidebar .logo {
+  display: block;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.sidebar-links a {
+  display: block;
+  color: white;
+  padding: 10px 12px;
+  margin-bottom: 5px;
+  border-radius: 8px;
+}
+
+.sidebar-links a:hover,
+.sidebar-links a.active {
+  background-color: #0e7c86;
+}
+
+/* main area */
+.dash-main {
+  flex: 1;
+  padding: 25px;
+  background-color: #f9fcfc;
+}
+
+.dash-top {
+  margin-bottom: 25px;
+}
+
+.dash-top h1 {
+  margin-bottom: 5px;
+}
+
+/* stat cards */
+.stat-card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-card h2 {
+  font-size: 32px;
+  color: #0e7c86;
+  margin: 0;
+}
+
+.stat-card p {
+  margin: 5px 0 0;
+}
+
+/* boxes */
+.dash-box {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 25px;
+}
+
+.dash-box .btn {
+  margin-right: 10px;
+}
+
+/* table */
+.table-box {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #e3f4f4;
+}
+
+/* status and small buttons */
+.status {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.active-status {
+  background-color: #d9f2e3;
+  color: #17683d;
+}
+
+.inactive-status {
+  background-color: #fbe3e0;
+  color: #a32b1f;
+}
+
+.small-btn {
+  border: 1px solid #0e7c86;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+
+/* forms inside dashboard */
+.dash-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-row label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.form-row input,
+.form-row select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.dash-form .btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+/* buttons in the table */
+button.small-btn {
+  background-color: white;
+  color: #0e7c86;
+  cursor: pointer;
+}
+
+.delete-btn {
+  border-color: #a32b1f;
+  color: #a32b1f;
+}
+/* tablet and phone */
+@media (max-width: 800px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .sidebar-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    
+  }
+    .dash-form {
+    grid-template-columns: 1fr;
+  }
+}
