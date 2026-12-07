@@ -3,44 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - MediFind</title>
+  <title>Admin Dashboard - MediFind</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="container">
+  <div class="dashboard">
+
+    <!-- sidebar -->
+    <aside class="sidebar">
       <a href="../index.html" class="logo">MediFind</a>
 
-      <nav class="nav-links">
-        <a href="../index.html">Home</a>
-        <a href="search-results.html">Medicines</a>
-        <a href="pharmacies.html">Pharmacies</a>
-        <a href="about.html">About</a>
+      <nav class="sidebar-links">
+        <a href="admin-dashboard.html" class="active">Dashboard</a>
+        <a href="manage-pharmacies.html">Manage Pharmacies</a>
+        <a href="manage-users.html">Manage Users</a>
+        <a href="login.html">Logout</a>
       </nav>
+    </aside>
 
-      <a href="login.html" class="btn">Login</a>
-    </div>
-  </header>
+    <!-- main area -->
+    <main class="dash-main">
+      <div class="dash-top">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, Admin</p>
+      </div>
 
-  <main>
-    <!-- page content -->
-  </main>
+      <!-- stat cards -->
+      <div class="grid grid-4">
+        <div class="stat-card">
+          <h2>25</h2>
+          <p>Pharmacies</p>
+        </div>
 
-  <footer class="footer">
-    <div class="container">
-      <a href="../index.html" class="logo">MediFind</a>
+        <div class="stat-card">
+          <h2>120</h2>
+          <p>Medicines</p>
+        </div>
 
-      <nav class="footer-links">
-        <a href="about.html">About</a>
-        <a href="help.html">Help</a>
-        <a href="contact.html">Contact</a>
-      </nav>
+        <div class="stat-card">
+          <h2>340</h2>
+          <p>Customers</p>
+        </div>
 
-      <p>&copy; 2026 MediFind. Prices and availability are for information only.</p>
-    </div>
-  </footer>
+        <div class="stat-card">
+          <h2>5</h2>
+          <p>New this week</p>
+        </div>
+      </div>
 
-  <script src="../js/main.js"></script>
+      <!-- recent pharmacies -->
+      <div class="dash-box">
+        <h2>Recent Pharmacies</h2>
+
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Pharmacy</th>
+                <th>City</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>MedPlus Pharmacy</td>
+                <td>Addis Ababa</td>
+                <td><span class="status active-status">Active</span></td>
+                <td><a href="manage-pharmacies.html" class="small-btn">Edit</a></td>
+              </tr>
+              <tr>
+                <td>HealthCare Pharmacy</td>
+                <td>Addis Ababa</td>
+                <td><span class="status active-status">Active</span></td>
+                <td><a href="manage-pharmacies.html" class="small-btn">Edit</a></td>
+              </tr>
+              <tr>
+                <td>LifeCare Pharmacy</td>
+                <td>Adama</td>
+                <td><span class="status inactive-status">Inactive</span></td>
+                <td><a href="manage-pharmacies.html" class="small-btn">Edit</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- QA -->
+      <div class="dash-box">
+        <h2>Quick Actions</h2>
+        <a href="manage-pharmacies.html" class="btn">Manage Pharmacies</a>
+        <a href="manage-users.html" class="btn">Manage Users</a>
+      </div>
+    </main>
+
+  </div>
+
 </body>
 </html>
