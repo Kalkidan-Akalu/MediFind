@@ -3,8 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - MediFind</title>
+  <title>Pharmacies - MediFind</title>
+  <style>
+    
+
+.pharmacy-search {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  max-width: 600px;
+}
+
+.pharmacy-search select,
+.pharmacy-search input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: white;
+}
+
+.pharmacy-search input {
+  flex: 1;
+}
+
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.result-count {
+  margin-bottom: 20px;
+}
+
+
+.pharmacy-card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.pharmacy-card h3 {
+  margin-bottom: 10px;
+}
+
+.pharmacy-card p {
+  margin-left: 50px;
+}
+
+.pharmacy-card .btn {
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.no-pharmacies {
+  background-color: white;
+  border: 1px dashed #aaa;
+  border-radius: 10px;
+  padding: 30px;
+  text-align: center;
+}
+
+
+@media (max-width: 550px) {
+  .pharmacy-search {
+    flex-direction: column;
+  }
+}
+  </style>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pharmacies.css">
 </head>
 <body>
 
@@ -24,7 +97,66 @@
   </header>
 
   <main>
-    <!-- page content -->
+    <section class="page-title">
+      <div class="container">
+        <h1>Find Pharmacies Near You</h1>
+        <p>Search by city or area to find pharmacies.</p>
+
+        <form class="pharmacy-search">
+          <label class="visually-hidden" for="city">City</label>
+          <select id="city" name="city">
+            <option value="">All cities</option>
+            <option value="Addis Ababa">Addis Ababa</option>
+            <option value="Adama">Adama</option>
+            <option value="Bahir Dar">Bahir Dar</option>
+          </select>
+
+          <label class="visually-hidden" for="area">Area</label>
+          <input type="search" id="area" name="area" placeholder="Area, e.g. Bole">
+
+          <button type="submit" class="btn">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="result-count">Showing 3 pharmacies</p>
+
+        <div class="grid grid-3">
+
+          <article class="pharmacy-card">
+            <h3>MedPlus Pharmacy</h3>
+            <p>Bole, Addis Ababa</p>
+            <p>+251 911 234567</p>
+            <p>8:00 AM - 10:00 PM</p>
+            <a href="pharmacy-details.html" class="btn">View Details</a>
+          </article>
+
+          <article class="pharmacy-card">
+            <h3>HealthCare Pharmacy</h3>
+            <p>Megenagna, Addis Ababa</p>
+            <p>+251 911 765432</p>
+            <p>8:00 AM - 11:00 PM</p>
+            <a href="pharmacy-details.html" class="btn">View Details</a>
+          </article>
+
+          <article class="pharmacy-card">
+            <h3>LifeCare Pharmacy</h3>
+            <p>Piassa, Addis Ababa</p>
+            <p>+251 911 987654</p>
+            <p>8:00 AM - 9:00 PM</p>
+            <a href="pharmacy-details.html" class="btn">View Details</a>
+          </article>
+
+        </div>
+
+        <div class="no-pharmacies" hidden>
+          <h3>No pharmacies found</h3>
+          <p>Try a different city or area.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
