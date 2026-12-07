@@ -3,11 +3,176 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - MediFind</title>
+  <title>Pharmacy Dashboard</title>
+<style>
+body {
+  margin: 0;
+  font-family: arial;
+  background-color: white;
+}
+.sidebar {
+  width: 200px;
+  height: 600px;
+  background-color: teal;
+  color: white;
+  padding: 15px;
+  box-sizing: border-box;
+  float: left;
+}
+.sidebar h2{
+  margin-bottom: 40px;
+}
+.sidebar button{
+  padding: 12px;
+  background-color: cyan;
+  border-radius: 5px;
+}
+.main {
+  margin-left: 220px;
+  padding: 25px;
+}
+.header {
+background-color: white;
+padding: 15px;
+border-radius: 8px;
+margin-bottom: 20px;
+}
+.cards {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+.card {
+  background-color: white;
+  padding: 20px;
+  flex: 1;
+  border-radius: 8px;
+  text-align: center;
+}
+.card h2{
+  margin: 10px;
+}
+.content {
+  display: flex;
+  gap: 20px;
+}
+.medicines {
+  background-color: white;
+  padding: 15px;
+  flex: 2;
+  border-radius: 8px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid;
+
+}
+th {
+  background-color: lightskyblue;
+}
+.actions {
+  background-color: white;
+  padding: 15px;
+  flex: 1;
+  border-radius: 8px;
+  margin-left: 200px;
+}
+button {
+  
+  padding: 12px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: cyan;
+  color: white;
+  cursor: pointer;
+}
+button:hover {
+  background-color: teal;
+}
+</style>
+
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+<main>
+  <div class="sidebar">
+    <h2>Medi Find</h2>
+    <button>Dashboard</button>
+    <button>Add medicine</button>
+    <button>Manage medicines</button>
+    <button>Uppdate profile</button>
+    <button>logout</button>
+  </div>
 
+  <div class="main"> 
+    <div class="header">
+    <h2>Pharmacy Dashboard</h2>
+    <p>Welcome to medifind pharmacy</p>
+    </div>
+  
+
+  <div class="cards">
+    <div class="card">
+    <h2>💊</h2>
+    <h2>120</h2>
+    <p>Total medicines</p>
+  </div>
+
+  <div class="card">
+    <h2>✔️</h2>
+    <h2>100</h2>
+    <p>available</p>
+  </div>
+  <div class="card">
+    <h2>❗️</h2>
+    <h2>20</h2>
+    <p>out of stock</p>
+  </div>
+  </div>
+  <div class="content">
+  <div class="medicines">
+    <h2>Recent medicines</h2>
+    <table>
+      <tr>
+        <th>Medicine</th>
+        <th>price</th>
+        <th>status</th>
+        <th>Actions</th>
+      </tr>
+      <tr>
+        <td>paracetamol 500mg</td>
+        <td>ETB 20</td>
+        <td class="available">available</td>
+        <td><button>Edit</button></td>
+      </tr>
+      <tr>
+        <td>Ibuprofen 400mg</td>
+        <td>ETB 400</td>
+        <td class="available">available</td>
+        <td><button>Edit</button></td>
+      </tr>
+      <tr>
+        <td>Vitamin C 1000mg</td>
+        <td>ETB 100</td>
+        <td class="available">available</td>
+        <td><button>Edit</button></td>
+      </tr>
+    </table>
+  </div>
+  <div class="actions">
+    <h2>Quick Actions</h2>
+    <button>Add medicine</button>
+    <button>update price</button>
+    <button>view profile</button>
+  </div>
+  </div>
+  </div>
   <header class="navbar">
     <div class="container">
       <a href="../index.html" class="logo">MediFind</a>
@@ -22,9 +187,7 @@
       <a href="login.html" class="btn">Login</a>
     </div>
   </header>
-
-  <main>
-    <!-- page content -->
+  
   </main>
 
   <footer class="footer">
