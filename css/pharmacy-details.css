@@ -1,0 +1,79 @@
+/* pharmacy details page */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.info-box {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.info-box h2 {
+  margin-top: 0;
+}
+
+.info-box p {
+  margin: 0 0 10px;
+}
+
+.btn-back {
+  display: inline-block;
+  margin-top: 10px;
+}
+
+/* medicine rows */
+.med-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.med-row:last-child {
+  border-bottom: none;
+}
+
+.med-row h3 {
+  margin: 0 0 5px;
+}
+
+.med-price {
+  font-weight: bold;
+  color: #0e7c86;
+}
+
+/* stock labels */
+.stock {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.in-stock {
+  background-color: #d9f2e3;
+  color: #17683d;
+}
+
+.out-stock {
+  background-color: #fbe3e0;
+  color: #a32b1f;
+}
+
+/* phone */
+@media (max-width: 800px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .med-row {
+    flex-wrap: wrap;
+  }
+}

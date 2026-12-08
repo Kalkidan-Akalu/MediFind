@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - MediFind</title>
+  <title>MedPlus Pharmacy - MediFind</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pharmacy-details.css">
 </head>
 <body>
 
@@ -24,7 +25,62 @@
   </header>
 
   <main>
-    <!-- page content -->
+    <section class="page-title">
+      <div class="container">
+        <h1>MedPlus Pharmacy</h1>
+        <p>Bole, Addis Ababa</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="info-grid">
+
+          <!-- pharmacy information -->
+          <div class="info-box">
+            <h2>Pharmacy Information</h2>
+            <p><strong>Rating:</strong> ★ 4.5 (1.2k reviews)</p>
+            <p><strong>Address:</strong> Bole, Addis Ababa</p>
+            <p><strong>Phone:</strong> +251 911 234567</p>
+            <p><strong>Opening hours:</strong> 8:00 AM - 10:00 PM</p>
+            <a href="pharmacies.html" class="btn btn-back">Back to pharmacies</a>
+          </div>
+
+          <!-- medicines in this pharmacy -->
+          <div class="info-box">
+            <h2>Medicines Available Here</h2>
+
+            <div class="med-row">
+              <div>
+                <h3>Paracetamol 500mg</h3>
+                <span class="stock in-stock">In stock</span>
+              </div>
+              <span class="med-price">ETB 15</span>
+              <a href="medicine-details.html" class="btn">View</a>
+            </div>
+
+            <div class="med-row">
+              <div>
+                <h3>Ibuprofen 400mg</h3>
+                <span class="stock in-stock">In stock</span>
+              </div>
+              <span class="med-price">ETB 20</span>
+              <a href="medicine-details.html" class="btn">View</a>
+            </div>
+
+            <div class="med-row">
+              <div>
+                <h3>Amoxicillin 500mg</h3>
+                <span class="stock out-stock">Out of stock</span>
+              </div>
+              <span class="med-price">ETB 40</span>
+              <a href="medicine-details.html" class="btn">View</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -41,6 +97,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js"></script>
+  
 </body>
 </html>

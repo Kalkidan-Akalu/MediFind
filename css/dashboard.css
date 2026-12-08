@@ -160,6 +160,30 @@ button.small-btn {
   border-color: #a32b1f;
   color: #a32b1f;
 }
+/* extra form parts */
+.form-row textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+}
+
+.full-row {
+  grid-column: 1 / -1;
+}
+
+.form-buttons {
+  grid-column: 1 / -1;
+}
+
+.btn-cancel {
+  background-color: white;
+  color: #0e7c86;
+  border: 1px solid #0e7c86;
+  margin-left: 10px;
+}
 /* tablet and phone */
 @media (max-width: 800px) {
   .dashboard {

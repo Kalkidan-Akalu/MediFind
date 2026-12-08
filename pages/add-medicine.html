@@ -3,68 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - MediFind</title>
+  <title>Add Medicine - MediFind</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="container">
+  <div class="dashboard">
+
+    <aside class="sidebar">
       <a href="../index.html" class="logo">MediFind</a>
 
-      <nav class="nav-links">
-        <a href="../index.html">Home</a>
-        <a href="search-results.html">Medicines</a>
-        <a href="pharmacies.html">Pharmacies</a>
-        <a href="about.html">About</a>
+      <nav class="sidebar-links">
+        <a href="pharmacy-dashboard.html">Dashboard</a>
+        <a href="add-medicine.html" class="active">Add Medicine</a>
+        <a href="login.html">Logout</a>
       </nav>
+    </aside>
 
-      <a href="login.html" class="btn">Login</a>
-    </div>
-  </header>
-
-  <main>
-        <section class="page-title">
-      <div class="container">
-        <h1>About MediFind</h1>
-        <p>Better health, closer to you.</p>
+    <main class="dash-main">
+      <div class="dash-top">
+        <h1>Add Medicine</h1>
+        <p>Add a medicine to your pharmacy's listings.</p>
       </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <h2>What is MediFind?</h2>
-        <p>
-          MediFind is a website that helps people find medicines, compare
-          pharmacy prices, check availability, and locate pharmacies in their
-          city or area.
-        </p>
-        <p>
-          Instead of calling or visiting many pharmacies, customers can search
-          once and see where a medicine is available and at what price.
-        </p>
+      <div class="dash-box">
+        <form class="dash-form">
+          <div class="form-row">
+            <label for="medicine-name">Medicine name</label>
+            <input type="text" id="medicine-name" name="medicine-name" placeholder="e.g. Paracetamol 500mg" required>
+          </div>
+
+          <div class="form-row">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option value="Pain relief">Pain relief</option>
+              <option value="Antibiotic">Antibiotic</option>
+              <option value="Vitamin">Vitamin</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="price">Price (ETB)</label>
+            <input type="number" id="price" name="price" min="0" placeholder="e.g. 15" required>
+          </div>
+
+          <div class="form-row">
+            <label for="availability">Availability</label>
+            <select id="availability" name="availability">
+              <option value="available">Available</option>
+              <option value="out-of-stock">Out of stock</option>
+            </select>
+          </div>
+
+          <div class="form-row full-row">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" placeholder="What is this medicine used for?"></textarea>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" class="btn">Add Medicine</button>
+            <a href="pharmacy-dashboard.html" class="btn btn-cancel">Cancel</a>
+          </div>
+        </form>
       </div>
-    </section>
+    </main>
 
+  </div>
 
-
-  <!--what we offer-->
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <a href="../index.html" class="logo">MediFind</a>
-
-      <nav class="footer-links">
-        <a href="about.html">About</a>
-        <a href="help.html">Help</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-
-      <p>&copy; 2026 MediFind. Prices and availability are for information only.</p>
-    </div>
-  </footer>
-
-  
 </body>
 </html>
