@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - MediFind</title>
+  <title>Login - MediFind</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
 </head>
 <body>
 
@@ -23,8 +24,38 @@
     </div>
   </header>
 
-  <main>
-    <!-- page content -->
+  <main class="login-page">
+    <div class="login-box">
+      <h1>Welcome Back</h1>
+      <p>Log in to your MediFind account.</p>
+
+      <form id="login-form">
+        <div class="role-row">
+          <label>
+            <input type="radio" name="role" value="pharmacy" checked>
+            Pharmacy
+          </label>
+          <label>
+            <input type="radio" name="role" value="admin">
+            Admin
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="btn login-btn">Login</button>
+      </form>
+
+      <p class="login-note">Customers do not need to log in. <a href="../index.html">Search medicines</a></p>
+    </div>
   </main>
 
   <footer class="footer">
@@ -41,6 +72,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js"></script>
+
 </body>
 </html>

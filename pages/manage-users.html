@@ -3,44 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - MediFind</title>
+  <title>Manage Users - MediFind</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="container">
+  <div class="dashboard">
+
+    <aside class="sidebar">
       <a href="../index.html" class="logo">MediFind</a>
 
-      <nav class="nav-links">
-        <a href="../index.html">Home</a>
-        <a href="search-results.html">Medicines</a>
-        <a href="pharmacies.html">Pharmacies</a>
-        <a href="about.html">About</a>
+      <nav class="sidebar-links">
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="manage-pharmacies.html">Manage Pharmacies</a>
+        <a href="manage-users.html" class="active">Manage Users</a>
+        <a href="login.html">Logout</a>
       </nav>
+    </aside>
 
-      <a href="login.html" class="btn">Login</a>
-    </div>
-  </header>
+    <main class="dash-main">
+      <div class="dash-top">
+        <h1>Manage Users</h1>
+        <p>View and manage customer and pharmacy accounts.</p>
+      </div>
 
-  <main>
-    <!-- page content -->
-  </main>
+      <!-- add user form -->
+      <div class="dash-box">
+        <h2>Add User</h2>
 
-  <footer class="footer">
-    <div class="container">
-      <a href="../index.html" class="logo">MediFind</a>
+        <form class="dash-form">
+          <div class="form-row">
+            <label for="fullname">Full name</label>
+            <input type="text" id="fullname" name="fullname" placeholder="e.g. Abel Tesfaye" required>
+          </div>
 
-      <nav class="footer-links">
-        <a href="about.html">About</a>
-        <a href="help.html">Help</a>
-        <a href="contact.html">Contact</a>
-      </nav>
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="e.g. abel@example.com" required>
+          </div>
 
-      <p>&copy; 2026 MediFind. Prices and availability are for information only.</p>
-    </div>
-  </footer>
+          <div class="form-row">
+            <label for="role">Role</label>
+            <select id="role" name="role">
+              <option value="Pharmacy">Pharmacy</option>
+              <option value="Customer">Customer</option>
+            </select>
+          </div>
 
-  <script src="../js/main.js"></script>
+          <div class="form-row">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+          </div>
+
+          <button type="submit" class="btn">Add User</button>
+        </form>
+      </div>
+
+      <!-- user list -->
+      <div class="dash-box">
+        <h2>All Users</h2>
+
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Abel Tesfaye</td>
+                <td>abel@example.com</td>
+                <td>Pharmacy</td>
+                <td><span class="status active-status">Active</span></td>
+                <td>
+                  <button class="small-btn">Edit</button>
+                  <button class="small-btn delete-btn">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Selam Bekele</td>
+                <td>selam@example.com</td>
+                <td>Customer</td>
+                <td><span class="status active-status">Active</span></td>
+                <td>
+                  <button class="small-btn">Edit</button>
+                  <button class="small-btn delete-btn">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Dawit Alemu</td>
+                <td>dawit@example.com</td>
+                <td>Pharmacy</td>
+                <td><span class="status inactive-status">Inactive</span></td>
+                <td>
+                  <button class="small-btn">Edit</button>
+                  <button class="small-btn delete-btn">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
 </body>
 </html>
