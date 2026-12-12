@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - MediFind</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="../index.html" class="logo">MediFind</a>
+
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="search-results.html">Medicines</a>
+        <a href="pharmacies.html">Pharmacies</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <a href="login.html" class="btn">Login</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- page content -->
+     <section class="page-heading">
+
+        <h1>Explore Medicines</h1>
+
+        <p>
+            Find the medicines you need and compare prices
+            from pharmacies near you.
+        </p>
+
+        <!-- Search Bar -->
+        <form class="search-bar" action="search-results.html">
+
+            <input type="text"
+                   name="medicine"
+                   placeholder="Search medicine by name..."
+                   required>
+
+            <select name="location">
+                <option value="Addis Ababa">Addis Ababa</option>
+                <option value="Adama">Adama</option>
+                <option value="Hawassa">Hawassa</option>
+                <option value="Dire Dawa">Dire Dawa</option>
+            </select>
+
+            <button type="submit">Search</button>
+
+        </form>
+
+    </section>
+
+
+    <main class="container">
+
+        <!-- Medicine Categories -->
+        <section class="categories">
+
+            <div class="section-title">
+                <h2>Browse by Category</h2>
+                <p>Explore medicines based on their categories.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <a href="#pain-relief" class="category-card">
+                    <span>💊 Pain Relief</span>
+                    <br><br>
+                </a>
+
+                <a href="#antibiotics" class="category-card">
+                    <span>💉 Antibiotics</span>
+                   <br><br>
+                </a>
+
+                <a href="#vitamins" class="category-card">
+                    <span>🍊 Vitamins</span>
+                    <br><br>
+                </a>
+
+                <a href="#allergy" class="category-card">
+                    <span>🌿 Allergy</span>
+                   <br><br>
+                </a>
+
+                <a href="#cold-flu" class="category-card">
+                    <span>🌡️ Cold & Flu</span>
+                    <br><br>
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- Popular Medicines -->
+        <section class="medicines-section">
+
+            <div class="section-title">
+                <h2>Popular Medicines</h2>
+                <p>Explore some commonly searched medicines.</p>
+            </div>
+
+            <div class="medicine-grid">
+
+                <!-- Paracetamol -->
+                <div class="medicine-card" id="pain-relief">
+
+                    <div class="medicine-image">
+                        <img src="../images/paracetamol1.png"
+                             alt="Paracetamol">
+                    </div>
+
+                    <div class="medicine-info">
+                        <span class="category-tag">Pain Relief</span>
+                        <h3>Paracetamol 500mg</h3>
+                        <p>Pain reliever and fever reducer.</p>
+                        <h4>From ETB 100</h4>
+
+                        <a href="medicine-details.html">
+                            View Details
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <!-- Ibuprofen -->
+                <div class="medicine-card">
+
+                    <div class="medicine-image">
+                        <img src="../images/ibuprofen.png"
+                             alt="Ibuprofen">
+                    </div>
+
+                    <div class="medicine-info">
+                        <span class="category-tag">Pain Relief</span>
+                        <h3>Ibuprofen 400mg</h3>
+                        <p>Medicine used for pain and inflammation.</p>
+                        <h4>From ETB 200</h4>
+
+                        <a href="medicine-details.html">
+                            View Details
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <!-- Vitamin C -->
+                <div class="medicine-card" id="vitamins">
+
+                    <div class="medicine-image">
+                        <img src="../images/vitamin-c.png"
+                             alt="Vitamin C">
+                    </div>
+
+                    <div class="medicine-info">
+                        <span class="category-tag">Vitamins</span>
+                        <h3>Vitamin C 1000mg</h3>
+                        <p>Vitamin C dietary supplement.</p>
+                        <h4>From ETB 3000</h4>
+
+                        <a href="medicine-details.html">
+                            View Details
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <!-- Amoxicillin -->
+                <div class="medicine-card" id="antibiotics">
+
+                    <div class="medicine-image">
+                        <img src="../images/amoxicillin.png"
+                             alt="Amoxicillin">
+                    </div>
+
+                    <div class="medicine-info">
+                        <span class="category-tag">Antibiotics</span>
+                        <h3>Amoxicillin 500mg</h3>
+                        <p>Prescription antibiotic medicine.</p>
+                        <h4>From ETB 250</h4>
+
+                        <a href="medicine-details.html">
+                            View Details
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <a href="../index.html" class="logo">MediFind</a>
+
+      <nav class="footer-links">
+        <a href="about.html">About</a>
+        <a href="help.html">Help</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <p>&copy; 2026 MediFind. Prices and availability are for information only.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
