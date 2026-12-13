@@ -1,0 +1,129 @@
+.medicine-details {
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 35px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+/* medicine image (on the details page) */
+.medicine-details .medicine-image {
+  background: #f0f5fa;
+  height: 300px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.medicine-details .medicine-image img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+/* medicine information (on the details page) */
+.medicine-info h1 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #708294;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.medicine-details .rating {
+  margin-bottom: 20px;
+}
+
+.rating span {
+  color: #f5a623;
+  font-weight: bold;
+}
+
+.rating small {
+  color: #8190a0;
+  margin-left: 5px;
+}
+
+.price {
+  color: #087f8c;
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.stock {
+  display: inline-block;
+  color: #16834b;
+  background: #d9f5e7;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* medicine description */
+.medicine-description {
+  margin-top: 25px;
+}
+
+.medicine-description h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.medicine-description p {
+  color: #687d90;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* medicine meta information */
+.medicine-meta {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.medicine-meta p {
+  font-size: 14px;
+  color: #526579;
+}
+
+/* pharmacy section (on the medicine details page) */
+.pharmacy-section {
+  margin-top: 40px;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.section-heading p {
+  font-size: 14px;
+  color: #7b8b9c;
+}
+
+/* pharmacy cards (on the medicine details page) */
+.pharmacy-card {
+  background: white;
+  display: grid;
+  grid-template-columns: 55px 1fr 110px 135px;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
