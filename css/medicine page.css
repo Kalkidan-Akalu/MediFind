@@ -232,12 +232,12 @@ body {
 }
 
 .category-tag {
-    display: inline-block;
+    display: inline-flex;
     background: #e0f5f3;
     color: #087f8c;
     padding: 6px 10px;
     border-radius: 15px;
-    font-size: 11px;
+    font-size: 16px;
     margin-bottom: 12px;
 }
 
