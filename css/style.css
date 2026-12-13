@@ -694,4 +694,11 @@ a {
     height: auto;
     padding: 10px 20px;
   }
+  a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #f5a623;
+    outline-offset: 3px;
+}
 }
