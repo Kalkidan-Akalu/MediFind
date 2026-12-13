@@ -68,12 +68,12 @@ a {
 }
 
 .btn:hover {
-  background-color: #0b5560;
+  background-color: #370b60;
 }
 
 /* navbar */
 .navbar {
-  background-color: white;
+  background-color:#0e7c86;
   border-bottom: 1px solid #ddd;
 }
 
@@ -87,7 +87,7 @@ a {
 .logo {
   font-size: 24px;
   font-weight: bold;
-  color: #0e7c86;
+  color: #f8f4f5;
 }
 
 .nav-links {
@@ -96,11 +96,11 @@ a {
 }
 
 .nav-links a {
-  color: #15323a;
+  color: white;
 }
 
 .nav-links a:hover {
-  color: #0e7c86;
+  color: #200e86;
 }
 
 /* hero */
