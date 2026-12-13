@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>MediFind | Find Medicines and Pharmacies</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -31,8 +31,19 @@
         <p>Your trusted medicine finder in Ethiopia.</p>
 
         <form class="search-box" action="pages/search-results.html" method="get">
-          <input type="search" name="q" placeholder="Search medicine name..."
-           aria-label="Medicine name" required>
+         <input type="search" name="q"
+        placeholder="Search medicine name..."
+        aria-label="Medicine name"
+        list="medicine-suggestions"
+        required>
+
+    <datalist id="medicine-suggestions">
+    <option value="Paracetamol">
+    <option value="Ibuprofen">
+    <option value="Vitamin C">
+    <option value="Amoxicillin">
+    <option value="Aspirin">
+</datalist>
 
           <select name="city" aria-label="City">
             <option value="">All cities</option>
@@ -139,6 +150,15 @@
       </div>
     </div>
   </section>
+  <section class="availability-notice">
+    <div class="container">
+        <p>
+            <strong>Important:</strong>
+            Medicine availability and prices may change.
+            Please contact the pharmacy to confirm before visiting.
+        </p>
+    </div>
+</section>
 
 </main>
 
