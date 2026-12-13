@@ -702,4 +702,16 @@ select:focus-visible {
     outline: 3px solid #f5a623;
     outline-offset: 3px;
 }
+.availability-notice {
+    background-color: #fff4d6;
+    border-left: 5px solid #e5a000;
+    padding: 15px 0;
+}
+
+.availability-notice p {
+    color: #654b12;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
 }
