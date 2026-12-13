@@ -1,12 +1,13 @@
-<!DOCTYPE html>
+[13/12/2026 15:09] Kalkidan: <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - MediFind</title>
+  <title>Medicines - MediFind</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/medicines.css">
 </head>
-<body>
+<body class="medicines-page">
 
   <header class="navbar">
     <div class="container">
@@ -14,7 +15,7 @@
 
       <nav class="nav-links">
         <a href="../index.html">Home</a>
-        <a href="search-results.html">Medicines</a>
+        <a href="medicine-page.html">Medicines</a>
         <a href="pharmacies.html">Pharmacies</a>
         <a href="about.html">About</a>
       </nav>
@@ -24,179 +25,617 @@
   </header>
 
   <main>
-    <!-- page content -->
-     <section class="page-heading">
 
+    <section class="page-title">
+      <div class="container">
         <h1>Explore Medicines</h1>
+        <p>Find the medicines you need and compare prices from pharmacies near you.</p>
 
-        <p>
-            Find the medicines you need and compare prices
-            from pharmacies near you.
-        </p>
+        <form class="search-box" action="search-results.html" method="get">
+          <input type="search" name="q" placeholder="Search medicine by name..." aria-label="Medicine name" required>
 
-        <!-- Search Bar -->
-        <form class="search-bar" action="search-results.html">
+          <select name="city" aria-label="City">
+            <option value="">All cities</option>
+            <option value="Addis Ababa">Addis Ababa</option>
+            <option value="Adama">Adama</option>
+            <option value="Bahir Dar">Bahir Dar</option>
+          </select>
 
-            <input type="text"
-                   name="medicine"
-                   placeholder="Search medicine by name..."
-                   required>
-
-            <select name="location">
-                <option value="Addis Ababa">Addis Ababa</option>
-                <option value="Adama">Adama</option>
-                <option value="Hawassa">Hawassa</option>
-                <option value="Dire Dawa">Dire Dawa</option>
-            </select>
-
-            <button type="submit">Search</button>
-
+          <button type="submit" class="btn">Search</button>
         </form>
-
+      </div>
     </section>
 
+    <!-- jump to a category -->
+    <nav class="cat-nav" aria-label="Medicine categories">
+      <div class="container">
+        <a href="#pain-relief">💊 Pain Relief</a>
+        <a href="#antibiotics">💉 Antibiotics</a>
+        <a href="#vitamins">🍊 Vitamins</a>
+        <a href="#allergy">🌿 Allergy</a>
+        <a href="#cold-flu">🌡 Cold &amp; Flu</a>
+        <a href="#creams">🧴 Creams &amp; Ointments</a>
+        <a href="#digestive">🍵 Digestive Health</a>
+        <a href="#eye-ear">👁 Eye &amp; Ear Drops</a>
+        <a href="#first-aid">🩹 First Aid</a>
+        <a href="#diabetes">🩸 Diabetes Care</a>
+        <a href="#heart">❤️ Heart &amp; Blood Pressure</a>
+        <a href="#baby">👶 Baby &amp; Child</a>
+      </div>
+    </nav>
 
-    <main class="container">
+    <div class="cat-list">
 
-        <!-- Medicine Categories -->
-        <section class="categories">
-
-            <div class="section-title">
-                <h2>Browse by Category</h2>
-                <p>Explore medicines based on their categories.</p>
+      <section class="cat-section" id="pain-relief">
+        <div class="container">
+          <div class="cat-head">
+            <span class="cat-badge" aria-hidden="true">💊</span>
+            <div>
+              <h2>Pain Relief</h2>
+              <p>Tablets and capsules for aches, pain and fever.</p>
             </div>
+          </div>
 
-            <div class="category-grid">
+          <div class="med-grid">
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb"><img src="../images/paracetamol1.png" alt="Paracetamol 500mg"></span>
+              <h3>Paracetamol 500mg</h3>
+              <span class="med-type">Tablets</span>
+              <p>Pain reliever and fever reducer.</p>
+              <strong>From ETB 100</strong>
+            </a>
 
-                <a href="#pain-relief" class="category-card">
-                    <span>💊 Pain Relief</span>
-                    <br><br>
-                </a>
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb"><img src="../images/ibuprofen.png" alt="Ibuprofen 400mg"></span>
+              <h3>Ibuprofen 400mg</h3>
+              <span class="med-type">Tablets</span>
+              <p>Used for pain and inflammation.</p>
+              <strong>From ETB 200</strong>
+            </a>
 
-                <a href="#antibiotics" class="category-card">
-                    <span>💉 Antibiotics</span>
-                   <br><br>
-                </a>
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">💊</span>
+              <h3>Aspirin 100mg</h3>
+              <span class="med-type">Tablets</span>
+              <p>Pain and fever relief.</p>
+              <strong>From ETB 150</strong>
+            </a>
 
-                <a href="#vitamins" class="category-card">
-                    <span>🍊 Vitamins</span>
-                    <br><br>
-                </a>
-
-                <a href="#allergy" class="category-card">
-                    <span>🌿 Allergy</span>
-                   <br><br>
-                </a>
-
-                <a href="#cold-flu" class="category-card">
-                    <span>🌡️ Cold & Flu</span>
-                    <br><br>
-                </a>
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">💊</span>
+              <h3>Mefenamic Acid 500mg</h3>
+              <span class="med-type">Capsules</span>
+              <p>Relief from pain, including period pain.</p>
+              <strong>From ETB 120</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+[13/12/2026 15:09] Kalkidan: <section class="cat-section" id="antibiotics">
+        <div class="container">
+          <div class="cat-head">
+            <span class="cat-badge" aria-hidden="true">💉</span>
+            <div>
+              <h2>Antibiotics</h2>
+              <p>Prescription medicines for bacterial infections.</p>
             </div>
+          </div>
 
-        </section>
+          <div class="med-grid">
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb"><img src="../images/amoxicillin.png" alt="Amoxicillin 500mg"></span>
+              <h3>Amoxicillin 500mg</h3>
+              <span class="med-type">Capsules</span>
+              <span class="rx">Prescription</span>
+              <p>Prescription antibiotic medicine.</p>
+              <strong>From ETB 250</strong>
+            </a>
 
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">💉</span>
+              <h3>Azithromycin 500mg</h3>
+              <span class="med-type">Tablets</span>
+              <span class="rx">Prescription</span>
+              <p>Prescription antibiotic for bacterial infections.</p>
+              <strong>From ETB 320</strong>
+            </a>
 
-        <!-- Popular Medicines -->
-        <section class="medicines-section">
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">💉</span>
+              <h3>Ciprofloxacin 500mg</h3>
+              <span class="med-type">Tablets</span>
+              <span class="rx">Prescription</span>
+              <p>Prescription antibiotic medicine.</p>
+              <strong>From ETB 220</strong>
+            </a>
 
-            <div class="section-title">
-                <h2>Popular Medicines</h2>
-                <p>Explore some commonly searched medicines.</p>
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">💉</span>
+              <h3>Metronidazole 400mg</h3>
+              <span class="med-type">Tablets</span>
+              <span class="rx">Prescription</span>
+              <p>Prescription medicine for some bacterial and parasitic infections.</p>
+              <strong>From ETB 90</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat-section" id="vitamins">
+        <div class="container">
+          <div class="cat-head">
+            <span class="cat-badge" aria-hidden="true">🍊</span>
+            <div>
+              <h2>Vitamins</h2>
+              <p>Supplements for everyday health.</p>
             </div>
+          </div>
 
-            <div class="medicine-grid">
+          <div class="med-grid">
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb"><img src="../images/vitamin-c.png" alt="Vitamin C 1000mg"></span>
+              <h3>Vitamin C 1000mg</h3>
+              <span class="med-type">Tablets</span>
+              <p>Vitamin C dietary supplement.</p>
+              <strong>From ETB 3000</strong>
+            </a>
 
-                <!-- Paracetamol -->
-                <div class="medicine-card" id="pain-relief">
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🍊</span>
+              <h3>Multivitamin</h3>
+              <span class="med-type">Tablets</span>
+              <p>Daily vitamin and mineral supplement.</p>
+              <strong>From ETB 450</strong>
+            </a>
 
-                    <div class="medicine-image">
-                        <img src="../images/paracetamol1.png"
-                             alt="Paracetamol">
-                    </div>
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🍊</span>
+              <h3>Vitamin D3 1000 IU</h3>
+              <span class="med-type">Capsules</span>
+              <p>Supports bone health.</p>
+              <strong>From ETB 600</strong>
+            </a>
 
-                    <div class="medicine-info">
-                        <span class="category-tag">Pain Relief</span>
-                        <h3>Paracetamol 500mg</h3>
-                        <p>Pain reliever and fever reducer.</p>
-                        <h4>From ETB 100</h4>
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🍊</span>
+              <h3>Vitamin B Complex</h3>
+              <span class="med-type">Tablets</span>
+              <p>Supports normal energy metabolism.</p>
+              <strong>From ETB 350</strong>
+            </a>
+          </div>
+        </div>
+      </section>
 
-                        <a href="medicine-details.html">
-                            View Details
-                        </a>
-                    </div>
-
-                </div>
-
-
-                <!-- Ibuprofen -->
-                <div class="medicine-card">
-
-                    <div class="medicine-image">
-                        <img src="../images/ibuprofen.png"
-                             alt="Ibuprofen">
-                    </div>
-
-                    <div class="medicine-info">
-                        <span class="category-tag">Pain Relief</span>
-                        <h3>Ibuprofen 400mg</h3>
-                        <p>Medicine used for pain and inflammation.</p>
-                        <h4>From ETB 200</h4>
-
-                        <a href="medicine-details.html">
-                            View Details
-                        </a>
-                    </div>
-
-                </div>
-
-
-                <!-- Vitamin C -->
-                <div class="medicine-card" id="vitamins">
-
-                    <div class="medicine-image">
-                        <img src="../images/vitamin-c.png"
-                             alt="Vitamin C">
-                    </div>
-
-                    <div class="medicine-info">
-                        <span class="category-tag">Vitamins</span>
-                        <h3>Vitamin C 1000mg</h3>
-                        <p>Vitamin C dietary supplement.</p>
-                        <h4>From ETB 3000</h4>
-
-                        <a href="medicine-details.html">
-                            View Details
-                        </a>
-                    </div>
-
-                </div>
-
-
-                <!-- Amoxicillin -->
-                <div class="medicine-card" id="antibiotics">
-
-                    <div class="medicine-image">
-                        <img src="../images/amoxicillin.png"
-                             alt="Amoxicillin">
-                    </div>
-
-                    <div class="medicine-info">
-                        <span class="category-tag">Antibiotics</span>
-                        <h3>Amoxicillin 500mg</h3>
-                        <p>Prescription antibiotic medicine.</p>
-                        <h4>From ETB 250</h4>
-
-                        <a href="medicine-details.html">
-                            View Details
-                        </a>
-                    </div>
-
-                </div>
-
+      <section class="cat-section" id="allergy">
+        <div class="container">
+          <div class="cat-head">
+            <span class="cat-badge" aria-hidden="true">🌿</span>
+            <div>
+              <h2>Allergy</h2>
+              <p>Relief from sneezing, itching and hay fever.</p>
             </div>
+          </div>
+[13/12/2026 15:09] Kalkidan: <div class="med-grid">
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🌿</span>
+              <h3>Cetirizine 10mg</h3>
+              <span class="med-type">Tablets</span>
+              <p>Relieves sneezing, itching and watery eyes.</p>
+              <strong>From ETB 80</strong>
+            </a>
 
-        </section>
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🌿</span>
+              <h3>Loratadine 10mg</h3>
+              <span class="med-type">Tablets</span>
+              <p>Antihistamine for hay fever and itching.</p>
+              <strong>From ETB 90</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🌿</span>
+              <h3>Chlorpheniramine 4mg</h3>
+              <span class="med-type">Tablets</span>
+              <p>Antihistamine for allergy and cold symptoms.</p>
+              <strong>From ETB 40</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🌿</span>
+              <h3>Antihistamine Syrup 100ml</h3>
+              <span class="med-type">Syrup</span>
+              <p>Allergy relief in liquid form.</p>
+              <strong>From ETB 110</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat-section" id="cold-flu">
+        <div class="container">
+          <div class="cat-head">
+            <span class="cat-badge" aria-hidden="true">🌡</span>
+            <div>
+              <h2>Cold &amp; Flu</h2>
+              <p>Help with coughs, blocked noses and sore throats.</p>
+            </div>
+          </div>
+
+          <div class="med-grid">
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🌡</span>
+              <h3>Cough Syrup 100ml</h3>
+              <span class="med-type">Syrup</span>
+              <p>Eases cough and throat irritation.</p>
+              <strong>From ETB 140</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🌡</span>
+              <h3>Nasal Decongestant Spray</h3>
+              <span class="med-type">Spray</span>
+              <p>Relieves a blocked nose.</p>
+              <strong>From ETB 120</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🌡</span>
+              <h3>Throat Lozenges</h3>
+              <span class="med-type">Lozenges</span>
+              <p>Soothes a sore throat.</p>
+              <strong>From ETB 60</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🌡</span>
+              <h3>Cold &amp; Flu Relief Sachets</h3>
+              <span class="med-type">Sachets</span>
+              <p>Eases cold and flu symptoms.</p>
+              <strong>From ETB 70</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat-section" id="creams">
+        <div class="container">
+          <div class="cat-head">
+            <span class="cat-badge" aria-hidden="true">🧴</span>
+            <div>
+              <h2>Creams &amp; Ointments</h2>
+              <p>Topical products for skin, muscles and minor wounds.</p>
+            </div>
+          </div>
+
+          <div class="med-grid">
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🧴</span>
+              <h3>Hydrocortisone Cream 1%</h3>
+              <span class="med-type">Cream</span>
+              <p>For mild skin irritation and itching.</p>
+              <strong>From ETB 160</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🧴</span>
+              <h3>Clotrimazole Cream 1%</h3>
+              <span class="med-type">Cream</span>
+              <p>Antifungal cream for skin infections.</p>
+              <strong>From ETB 140</strong>
+            </a>
+[13/12/2026 15:09] Kalkidan: <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🧴</span>
+              <h3>Diclofenac Gel 1%</h3>
+              <span class="med-type">Gel</span>
+              <p>Topical pain relief for muscles and joints.</p>
+              <strong>From ETB 230</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🧴</span>
+              <h3>Povidone-Iodine Ointment</h3>
+              <span class="med-type">Ointment</span>
+              <p>Antiseptic for minor cuts and wounds.</p>
+              <strong>From ETB 110</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat-section" id="digestive">
+        <div class="container">
+          <div class="cat-head">
+            <span class="cat-badge" aria-hidden="true">🍵</span>
+            <div>
+              <h2>Digestive Health</h2>
+              <p>Support for stomach upsets and digestion.</p>
+            </div>
+          </div>
+
+          <div class="med-grid">
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🍵</span>
+              <h3>Oral Rehydration Salts (ORS)</h3>
+              <span class="med-type">Sachets</span>
+              <p>Replaces fluids lost with diarrhea.</p>
+              <strong>From ETB 25</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🍵</span>
+              <h3>Omeprazole 20mg</h3>
+              <span class="med-type">Capsules</span>
+              <p>Reduces stomach acid.</p>
+              <strong>From ETB 170</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🍵</span>
+              <h3>Antacid Tablets</h3>
+              <span class="med-type">Chewable tablets</span>
+              <p>Relief from heartburn and indigestion.</p>
+              <strong>From ETB 50</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🍵</span>
+              <h3>Loperamide 2mg</h3>
+              <span class="med-type">Capsules</span>
+              <p>Short-term relief from diarrhea.</p>
+              <strong>From ETB 80</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat-section" id="eye-ear">
+        <div class="container">
+          <div class="cat-head">
+            <span class="cat-badge" aria-hidden="true">👁</span>
+            <div>
+              <h2>Eye &amp; Ear Drops</h2>
+              <p>Drops and washes for eyes and ears.</p>
+            </div>
+          </div>
+
+          <div class="med-grid">
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">👁</span>
+              <h3>Lubricating Eye Drops</h3>
+              <span class="med-type">Drops</span>
+              <p>Relieves dry, tired eyes.</p>
+              <strong>From ETB 190</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">👁</span>
+              <h3>Saline Eye Wash</h3>
+              <span class="med-type">Solution</span>
+              <p>Rinses irritants from the eyes.</p>
+              <strong>From ETB 150</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">👁</span>
+              <h3>Ear Wax Softening Drops</h3>
+              <span class="med-type">Drops</span>
+              <p>Softens ear wax.</p>
+              <strong>From ETB 170</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">👁</span>
+              <h3>Antibiotic Eye Drops</h3>
+              <span class="med-type">Drops</span>
+              <span class="rx">Prescription</span>
+              <p>Prescription drops for eye infections.</p>
+              <strong>From ETB 210</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+[13/12/2026 15:09] Kalkidan: <section class="cat-section" id="first-aid">
+        <div class="container">
+          <div class="cat-head">
+            <span class="cat-badge" aria-hidden="true">🩹</span>
+            <div>
+              <h2>First Aid</h2>
+              <p>Everyday supplies for small cuts and scrapes.</p>
+            </div>
+          </div>
+
+          <div class="med-grid">
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🩹</span>
+              <h3>Adhesive Bandages (box)</h3>
+              <span class="med-type">Supplies</span>
+              <p>Covers and protects small cuts.</p>
+              <strong>From ETB 60</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🩹</span>
+              <h3>Sterile Gauze Pads</h3>
+              <span class="med-type">Supplies</span>
+              <p>For dressing wounds.</p>
+              <strong>From ETB 90</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🩹</span>
+              <h3>Antiseptic Solution 100ml</h3>
+              <span class="med-type">Solution</span>
+              <p>Cleans minor cuts and wounds.</p>
+              <strong>From ETB 120</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🩹</span>
+              <h3>Medical Tape</h3>
+              <span class="med-type">Supplies</span>
+              <p>Holds dressings in place.</p>
+              <strong>From ETB 50</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat-section" id="diabetes">
+        <div class="container">
+          <div class="cat-head">
+            <span class="cat-badge" aria-hidden="true">🩸</span>
+            <div>
+              <h2>Diabetes Care</h2>
+              <p>Medicines and supplies for managing diabetes.</p>
+            </div>
+          </div>
+
+          <div class="med-grid">
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🩸</span>
+              <h3>Metformin 500mg</h3>
+              <span class="med-type">Tablets</span>
+              <span class="rx">Prescription</span>
+              <p>Prescription medicine for type 2 diabetes.</p>
+              <strong>From ETB 110</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🩸</span>
+              <h3>Glibenclamide 5mg</h3>
+              <span class="med-type">Tablets</span>
+              <span class="rx">Prescription</span>
+              <p>Prescription medicine for type 2 diabetes.</p>
+              <strong>From ETB 95</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🩸</span>
+              <h3>Blood Glucose Test Strips (50)</h3>
+              <span class="med-type">Supplies</span>
+              <p>For use with a glucose meter.</p>
+              <strong>From ETB 900</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">🩸</span>
+              <h3>Lancets (100)</h3>
+              <span class="med-type">Supplies</span>
+              <p>For blood sugar testing.</p>
+              <strong>From ETB 250</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat-section" id="heart">
+        <div class="container">
+          <div class="cat-head">
+            <span class="cat-badge" aria-hidden="true">❤️</span>
+            <div>
+              <h2>Heart &amp; Blood Pressure</h2>
+              <p>Prescription medicines and home monitoring.</p>
+            </div>
+          </div>
+[13/12/2026 15:09] Kalkidan: <div class="med-grid">
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">❤️</span>
+              <h3>Amlodipine 5mg</h3>
+              <span class="med-type">Tablets</span>
+              <span class="rx">Prescription</span>
+              <p>Prescription medicine for high blood pressure.</p>
+              <strong>From ETB 130</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">❤️</span>
+              <h3>Atenolol 50mg</h3>
+              <span class="med-type">Tablets</span>
+              <span class="rx">Prescription</span>
+              <p>Prescription medicine for blood pressure and heart conditions.</p>
+              <strong>From ETB 100</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">❤️</span>
+              <h3>Losartan 50mg</h3>
+              <span class="med-type">Tablets</span>
+              <span class="rx">Prescription</span>
+              <p>Prescription medicine for high blood pressure.</p>
+              <strong>From ETB 160</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">❤️</span>
+              <h3>Digital Blood Pressure Monitor</h3>
+              <span class="med-type">Device</span>
+              <p>For measuring blood pressure at home.</p>
+              <strong>From ETB 3500</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat-section" id="baby">
+        <div class="container">
+          <div class="cat-head">
+            <span class="cat-badge" aria-hidden="true">👶</span>
+            <div>
+              <h2>Baby &amp; Child</h2>
+              <p>Gentle products for babies and children.</p>
+            </div>
+          </div>
+
+          <div class="med-grid">
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">👶</span>
+              <h3>Paracetamol Syrup 120mg/5ml</h3>
+              <span class="med-type">Syrup</span>
+              <p>Pain and fever relief for children.</p>
+              <strong>From ETB 110</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">👶</span>
+              <h3>Zinc Dispersible Tablets 20mg</h3>
+              <span class="med-type">Tablets</span>
+              <p>Used with ORS for children with diarrhea.</p>
+              <strong>From ETB 70</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">👶</span>
+              <h3>Diaper Rash Cream</h3>
+              <span class="med-type">Cream</span>
+              <p>Protects and soothes irritated skin.</p>
+              <strong>From ETB 150</strong>
+            </a>
+
+            <a href="medicine-details.html" class="med">
+              <span class="med-thumb">👶</span>
+              <h3>Vitamin D Drops for Infants</h3>
+              <span class="med-type">Drops</span>
+              <p>Supports healthy bone growth.</p>
+              <strong>From ETB 380</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="availability-notice">
+      <div class="container">
+        <p>
+          <strong>Important:</strong>
+          The medicines and prices on this page are sample data.
+          Prescription medicines need a prescription from a doctor.
+          Please contact the pharmacy to confirm availability before visiting.
+        </p>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer">
