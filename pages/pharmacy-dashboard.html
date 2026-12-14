@@ -1,246 +1,131 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pharmacy Dashboard</title>
-<style>
-body {
-  margin: 0;
-  font-family: arial;
-  background-color: white;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-.sidebar {
-  width: 200px;
-  height: 600px;
-  background-color: teal;
-  color: white;
-  padding: 15px;
-  box-sizing: border-box;
-  float: left;
-}
-.sidebar h2{
-  margin-bottom: 40px;
-}
-.sidebar button{
-  padding: 12px;
-  background-color: cyan;
-  border-radius: 5px;
-}
-.main {
-  margin-left: 220px;
-  padding: 25px;
-  flex: 1;
-}
-.header {
-background-color: white;
-padding: 15px;
-border-radius: 8px;
-margin-bottom: 20px;
-}
-.cards {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 25px;
-}
-.card {
-  background-color: white;
-  padding: 20px;
-  flex: 1;
-  border-radius: 8px;
-  text-align: center;
-}
-.card h2{
-  margin: 10px;
-}
-.content {
-  display: flex;
-  gap: 80px;
-  flex-direction: column;
-  justify-content: center;
-  max-width: 1000px;
-  align-items: flex-start;
-  margin: 0 auto;
-  padding: 40px 20px;
-}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharmacy Dashboard</title>
 
-.medicines,.actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+<link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pharmacy-dashboard.css">
 
-}
-.medicines {
-  background-color: white;
-  padding: 15px;
-  flex: 2;
-  border-radius: 8px;
-  width: 420px;
-  flex-shrink: 0;
-}
-.available {
-  display: inline-flex;
-  justify-content: center;
-  min-width: 75px;
-  padding: 5px 12px;
-  border-radius: 15px;
-  font-size: 12px;
-  font-weight: 500;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-th,td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid;
-  vertical-align: middle;
-
-}
-th {
-  background-color: lightskyblue;
-}
-td:nth-child(3) {
-  text-align: center;
-  vertical-align: middle;
-}
-.actions {
-  background-color: white;
-  padding: 15px;
-  flex: 1;
-  border-radius: 8px;
-  width: 420px;
-  flex-shrink: 0;
-  margin-left: 200px;
-}
-button {
-  
-  padding: 12px;
-  margin-bottom: 10px;
-  border: none;
-  border-radius: 5px;
-  background-color: cyan;
-  color: white;
-  cursor: pointer;
-  width: 80%;
-}
-button:hover {
-  background-color: teal;
-}
-</style>
-
-  <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
+
 <main>
-  <div class="sidebar">
-   <h2>♥️ MediFind</h2>
-    <button>Dashboard</button>
-    <button>Add medicine</button>
-    <button>Manage medicines</button>
-    <button>Update profile</button>
-    <button>logout</button>
-  </div>
 
-  <div class="main"> 
+  <aside class="sidebar">
+
+    <a href="../index.html" class="logo">♥️ MediFind</a>
+
+    <a href="pharmacy-dashboard.html" class="active">⌂ Dashboard</a>
+
+    <a href="add-medicine.html">✚ Add Medicine</a>
+
+    <a href="manage-medicines.html">▣ Manage Medicines</a>
+
+    <a href="update-profile.html">♙ Update Profile</a>
+
+    <a href="login.html">↪ Logout</a>
+
+  </aside>
+
+
+  <div class="main">
+
     <div class="header">
-    <h2>Pharmacy Dashboard</h2>
-    <p>Welcome to medifind pharmacy</p>
+      <h2>Pharmacy Dashboard</h2>
     </div>
-  
 
-  <div class="cards">
-    <div class="card">
-    <h2>💊</h2>
-    <h2>120</h2>
-    <p>Total medicines</p>
-  </div>
 
-  <div class="card">
-    <h2>✔️</h2>
-    <h2>100</h2>
-    <p>available</p>
-  </div>
-  <div class="card">
-    <h2>❗️</h2>
-    <h2>20</h2>
-    <p>out of stock</p>
-  </div>
-  </div>
-  <div class="content">
-  <div class="medicines">
-    <h2>Recent medicines</h2>
-    <table>
-      <tr>
-        <th>Medicine</th>
-        <th>price</th>
-        <th>status</th>
-        <th>Actions</th>
-      </tr>
-      <tr>
-        <td>paracetamol 500mg</td>
-        <td>ETB 20</td>
-        <td class="available">available</td>
-        <td><button>Edit</button></td>
-      </tr>
-      <tr>
-        <td>Ibuprofen 400mg</td>
-        <td>ETB 400</td>
-        <td class="available">available</td>
-        <td><button>Edit</button></td>
-      </tr>
-      <tr>
-        <td>Vitamin C 1000mg</td>
-        <td>ETB 100</td>
-        <td class="available">available</td>
-        <td><button>Edit</button></td>
-      </tr>
-    </table>
-  </div>
-  <div class="actions">
-    <h2>Quick Actions</h2>
-    <button>Add medicine</button>
-    <button>update price</button>
-    <button>view profile</button>
-  </div>
-  </div>
-  </div>
+    <div class="cards">
 
-  <header class="navbar">
-    <div class="container">
-      <a href="../index.html" class="logo">MediFind</a>
+      <div class="card">
+        <h2>💊</h2>
+        <h2>120</h2>
+        <p>Total Medicines</p>
+      </div>
 
-      <aside class="sidebar">
-      <a href="../index.html" class="logo">♥️ MediFind</a>
+      <div class="card">
+        <h2>✔️</h2>
+        <h2>100</h2>
+        <p>Available</p>
+      </div>
 
-    
-        <a href="pharmacy-dashboard.html" class="active">⌂ Dashboard</a>
-        <a href="add-medicine.html">Add Medicine</a>
-         <a href="manage-medicines.html">▣ Manage Medicines</a>
-          <a href="update-profile.html">♙ Update Profile</a>
-        <a href="login.html">↪️Logout</a>
-    
-    </aside>
+      <div class="card">
+        <h2>❗</h2>
+        <h2>20</h2>
+        <p>Out of Stock</p>
+      </div>
 
-      <nav class="nav-links">
-        <a href="../index.html">Home</a>
-        <a href="search-results.html">Medicines</a>
-        <a href="pharmacies.html">Pharmacies</a>
-        <a href="about.html">About</a>
-      </nav>
-
-      <a href="login.html" class="btn">Login</a>
     </div>
-  </header>
-  
-  </main>
 
-  <footer class="footer">
+
+    <div class="content">
+   <div class="medicines">
+
+        <h2>Recent Medicines</h2>
+
+        <table>
+
+          <tr>
+            <th>Medicine</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+
+          <tr>
+            <td>Paracetamol 500mg</td>
+            <td>ETB 15</td>
+            <td class="available">Available</td>
+            <td><button>Edit</button></td>
+          </tr>
+
+          <tr>
+            <td>Ibuprofen 400mg</td>
+            <td>ETB 20</td>
+            <td class="available">Available</td>
+            <td><button>Edit</button></td>
+          </tr>
+
+          <tr>
+            <td>Vitamin C 1000mg</td>
+            <td>ETB 30</td>
+            <td class="available">Available</td>
+            <td><button>Edit</button></td>
+          </tr>
+
+        </table>
+
+      </div>
+
+
+      <div class="actions">
+
+        <h2>Quick Actions</h2>
+
+        <button onclick="location.href='add-medicine.html'">
+          Add Medicine
+        </button>
+
+        <button onclick="location.href='manage-medicines.html'">
+          Update Prices
+        </button>
+
+        <button onclick="location.href='update-profile.html'">
+          View Profile
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="footer">
     <div class="container">
       <a href="../index.html" class="logo">MediFind</a>
 
@@ -254,6 +139,5 @@ button:hover {
     </div>
   </footer>
 
-  <script src="../js/main.js"></script>
 </body>
 </html>

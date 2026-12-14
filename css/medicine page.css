@@ -213,16 +213,16 @@ body {
 
 /* MEDICINE IMAGE */
 .medicine-image {
-    height: 180px;
+    height: auto;
+    width: 100px;;
+    max-width: 100%;
     background: #f0f7fa;
     display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 .medicine-image img {
-    width: 85%;
-    height: 85%;
+    width: 45%;
+    height: 45%;
     object-fit: contain;
 }
 

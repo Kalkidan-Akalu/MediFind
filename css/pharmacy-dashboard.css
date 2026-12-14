@@ -1,0 +1,213 @@
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial;
+  background-color: #f1f8fc;
+  min-height: 100vh;
+}
+main {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 200px;
+  height: 600px;
+  background-color: teal;
+  color: white;
+  padding: 15px;
+  box-sizing: border-box;
+  float: left;
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px;
+  margin-bottom: 10px;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.sidebar a:hover {
+  background-color: #168f96;
+}
+
+.sidebar .active {
+  background-color: #168f96;
+}
+
+.sidebar .logo {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+.main {
+  flex: 1;
+  padding: 20px;
+  min-width: 0;
+}
+
+
+.header {
+  background-color: white;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.header p {
+  margin: 0;
+  color: teal;
+  font-size: 14px;
+}
+
+
+.cards {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background-color: white;
+  padding: 15px;
+  flex: 1;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 5px lightgray;
+}
+
+.card h2 {
+  margin: 8px;
+}
+
+.card p {
+  margin: 5px;
+}
+
+.content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.medicines, .actions {
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px lightgray;
+}
+
+.medicines {
+  background-color: white;
+  padding: 15px;
+  flex: 2;
+  border-radius: 8px;
+  width: 420px;
+  flex-shrink: 0;
+}
+
+.actions {
+  padding: 15px;
+  flex: 1;
+  border-radius: 8px;
+  width: 420px;
+  flex-shrink: 0;
+  margin-left: 200px;
+}
+
+.medicines h2, .actions h2 {
+  font-size: 18px;
+}
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px 8px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  font-size: 13px;
+}
+
+th {
+  background-color: #eaf5fa;
+}
+
+.available {
+  color: green;
+  background-color: #e0f5e9;
+  border-radius: 15px;
+  padding: 5px;
+  text-align: center;
+  font-size: 12px;
+}
+
+
+button {
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid teal;
+  border-radius: 5px;
+  color: teal;
+  cursor: pointer;
+  width: 100%;
+}
+
+button:hover {
+  background-color: teal;
+  color: white;
+}
+
+.actions button:first-of-type {
+  background-color: teal;
+  color: white;
+}
+
+
+.footer {
+  text-align: center;
+  padding: 15px;
+  background-color: white;
+}
+
+
+@media (max-width: 750px) {
+  .sidebar {
+    width: 150px;
+    padding: 10px;
+  }
+
+  .main {
+    padding: 10px;
+  }
+
+  .content {
+    gap: 10px;
+  }
+
+  .medicines, .actions {
+    padding: 8px;
+  }
+
+  th, td {
+    padding: 7px 4px;
+    font-size: 11px;
+  }
+}
