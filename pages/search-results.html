@@ -157,7 +157,7 @@
                 </div>
 
                 <!-- Pagination -->
-                <div class="pagination">
+                <div class="pagination" id="pagination">
                     <a href="#" class="active">1</a>
                   <a href="#">2</a>
                 </div>
@@ -182,5 +182,39 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <script>
+
+const medicineCards = document.querySelectorAll(".medicine-card");
+const paginationLinks = document.querySelectorAll("#pagination a");
+const itemsPerPage = 2;
+function showPage(pageNumber) {
+
+    medicineCards.forEach(function(card, index) {
+        if (
+            index >= (pageNumber - 1) * itemsPerPage &&
+            index < pageNumber * itemsPerPage
+        ) {
+
+            card.style.display = "grid";
+        } else {
+            card.style.display = "none";
+        }
+    });
+    paginationLinks.forEach(function(link, index) {
+        link.classList.remove("active");
+        if (index === pageNumber - 1) {
+            link.classList.add("active");
+        }
+    });
+}
+
+paginationLinks.forEach(function(link, index) {
+    link.addEventListener("click", function(event) {
+        event.preventDefault();
+        showPage(index + 1);
+    });
+});
+showPage(1);
+</script>
 </body>
 </html>
