@@ -37,6 +37,9 @@
 
             <!-- Sidebar Filters -->
             <aside class="filters">
+                <button type="button" id="clearFilters" class="btn">
+                    Clear Filters
+                 </button>
 
                 <h3>Filter Results</h3>
 
@@ -173,7 +176,7 @@
 
       <nav class="footer-links">
         <a href="about.html">About</a>
-        <a href="FAQ.html">Help</a>
+        <a href="help.html">FAQ</a>
         <a href="contact.html">Contact</a>
       </nav>
 
@@ -215,6 +218,19 @@ paginationLinks.forEach(function(link, index) {
     });
 });
 showPage(1);
+</script>
+<script>
+document.getElementById("clearFilters").addEventListener("click", function() {
+
+    document.querySelectorAll(".filters input").forEach(function(input) {
+        input.checked = false;
+    });
+
+    document.querySelectorAll(".filters select").forEach(function(select) {
+        select.selectedIndex = 0;
+    });
+
+});
 </script>
 </body>
 </html>
