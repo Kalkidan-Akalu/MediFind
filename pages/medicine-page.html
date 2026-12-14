@@ -644,13 +644,31 @@
 
       <nav class="footer-links">
         <a href="about.html">About</a>
-        <a href="help.html">Help</a>
+        <a href="help.html">FAQ</a>
         <a href="contact.html">Contact</a>
       </nav>
 
       <p>&copy; 2026 MediFind. Prices and availability are for information only.</p>
     </div>
   </footer>
+  <button class="back-to-top" id="backToTop">
+    ↑ Back to Top
+</button>
+ <script>
 
+const backToTop = document.getElementById("backToTop");
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 300) {
+        backToTop.style.display = "block";
+    } else {
+        backToTop.style.display = "none";  }
+});
+backToTop.addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+</script>
 </body>
 </html>
