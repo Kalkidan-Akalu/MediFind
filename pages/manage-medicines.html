@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Medicines - MediFind</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <a href="../index.html" class="logo">♥️ MediFind</a>
+
+      <nav class="sidebar-links">
+        <a href="pharmacy-dashboard.html">⌂ Dashboard</a>
+        <a href="add-medicine.html">✚ Add Medicine</a>
+        <a href="manage-medicines.html" class="active">▣ Manage Medicines</a>
+        <a href="update-profile.html">♙ Update Profile</a>
+        <a href="login.html">↪ Logout</a>
+      </nav>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-top">
+        <h1>Manage Medicines</h1>
+        <p>View, update prices or availability, and remove medicines from your pharmacy.</p>
+        <a href="add-medicine.html" class="btn">✚ Add Medicine</a>
+      </div>
+
+      <div class="dash-box table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Medicine Name</th>
+              <th>Category</th>
+              <th>Price (ETB)</th>
+              <th>Availability</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Paracetamol 500mg</td>
+              <td>Pain relief</td>
+              <td>ETB 15</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <a href="add-medicine.html" class="small-btn">Edit</a>
+                <button type="button" class="small-btn delete-btn">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td>Ibuprofen 400mg</td>
+              <td>Pain relief</td>
+              <td>ETB 20</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <a href="add-medicine.html" class="small-btn">Edit</a>
+                <button type="button" class="small-btn delete-btn">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td>Vitamin C 1000mg</td>
+              <td>Vitamin</td>
+              <td>ETB 30</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <a href="add-medicine.html" class="small-btn">Edit</a>
+                <button type="button" class="small-btn delete-btn">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td>Amoxicillin 500mg</td>
+              <td>Antibiotic</td>
+              <td>ETB 45</td>
+              <td><span class="status inactive-status">Out of stock</span></td>
+              <td>
+                <a href="add-medicine.html" class="small-btn">Edit</a>
+                <button type="button" class="small-btn delete-btn">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
