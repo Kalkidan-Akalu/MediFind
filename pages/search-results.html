@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - MediFind</title>
+  <title>Search Results - MediFind</title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -60,15 +60,15 @@
                 <div class="filter-group">
                     <h4>Availability</h4>
 
-                    <label>
-                        <input type="checkbox" checked>
-                        Available (10)
-                    </label>
+                   <div class="filter-option">
+    <input type="radio" name="availability" id="inStock" value="in-stock">
+    <label for="inStock">In Stock</label>
+</div>
 
-                    <label>
-                        <input type="checkbox">
-                        Out of Stock (2)
-                    </label>
+<div class="filter-option">
+    <input type="radio" name="availability" id="outOfStock" value="out-of-stock">
+    <label for="outOfStock">Out of Stock</label>
+</div>
                 </div>
 
                 <div class="filter-group">
@@ -173,7 +173,7 @@
 
       <nav class="footer-links">
         <a href="about.html">About</a>
-        <a href="help.html">Help</a>
+        <a href="FAQ.html">Help</a>
         <a href="contact.html">Contact</a>
       </nav>
 
