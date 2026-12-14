@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About - MediFind</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/about.css">
 </head>
-<body>
+<body class="about">
 
   <header class="navbar">
     <div class="container">
@@ -24,7 +25,153 @@
   </header>
 
   <main>
-    <!-- page content -->
+
+    <!-- intro banner -->
+    <section class="about-hero">
+      <div class="container">
+        <p class="eyebrow">About MediFind</p>
+        <h1>Better health, closer to you.</h1>
+        <p class="lead">
+          MediFind helps people in Ethiopia find the medicine they need, see
+          what it costs, and know where it is in stock, before they leave home.
+        </p>
+        <div class="about-actions">
+          <a href="../index.html" class="btn btn-light">Search medicines</a>
+          <a href="contact.html" class="btn btn-ghost">Contact us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- why we built it -->
+    <section class="section">
+      <div class="container about-split">
+        <div>
+          <h2>Why we built MediFind</h2>
+          <p>
+            Finding a medicine often means phoning or walking between
+            pharmacies, one after another, with no way to know the price or
+            whether it is in stock until you arrive.
+          </p>
+          <p>
+            MediFind puts that information in one place. Search once, compare
+            the pharmacies side by side, and choose where to go.
+          </p>
+        </div>
+
+        <div class="compare">
+          <div class="compare-col before">
+            <h3>Without MediFind</h3>
+            <ul>
+              <li>Call or visit pharmacy after pharmacy</li>
+              <li>No idea of the price in advance</li>
+              <li>Trips that end with "out of stock"</li>
+            </ul>
+          </div>
+
+          <div class="compare-col after">
+            <h3>With MediFind</h3>
+            <ul>
+              <li>One search for the medicine</li>
+              <li>Prices side by side</li>
+              <li>Stock status before you go</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- values -->
+    <section class="section section-mint">
+      <div class="container">
+        <h2 class="center-title">What We Stand For</h2>
+
+        <div class="grid grid-3">
+          <div class="value">
+            <span class="value-num">01</span>
+            <h3>Simple</h3>
+            <p>No account is needed to search. Type a name, pick your city, and see results.</p>
+          </div>
+
+          <div class="value">
+            <span class="value-num">02</span>
+            <h3>Honest</h3>
+            <p>We show prices and availability as pharmacies report them, and we say clearly when you should confirm.</p>
+          </div>
+
+          <div class="value">
+            <span class="value-num">03</span>
+            <h3>Local</h3>
+            <p>Built for Ethiopia, starting with Addis Ababa, Adama, and Bahir Dar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- who it is for -->
+    <section class="section">
+      <div class="container">
+        <h2 class="center-title">Who MediFind Is For</h2>
+
+        <div class="audience-grid">
+          <div class="audience">
+            <h3>Customers</h3>
+            <ul>
+              <li>Search for a medicine by name</li>
+              <li>Compare prices between pharmacies</li>
+              <li>Find pharmacies in your city or area</li>
+            </ul>
+            <a href="../index.html" class="btn">Start searching</a>
+          </div>
+
+          <div class="audience audience-alt">
+            <h3>Pharmacies</h3>
+            <ul>
+              <li>List the medicines you stock</li>
+              <li>Keep prices and availability up to date</li>
+              <li>Be found by people searching nearby</li>
+            </ul>
+            <a href="login.html" class="btn">Pharmacy login</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- good to know -->
+    <section class="section section-mint">
+      <div class="container about-faq">
+        <h2>Good to Know</h2>
+
+        <details>
+          <summary>Does MediFind sell medicines?</summary>
+          <p>No. MediFind is a search and comparison service. You buy the medicine from the pharmacy.</p>
+        </details>
+
+        <details>
+          <summary>Is the information always up to date?</summary>
+          <p>Prices and availability are for information only and can change. Please contact the pharmacy to confirm before you visit.</p>
+        </details>
+
+        <details>
+          <summary>Does MediFind give medical advice?</summary>
+          <p>No. For advice about a medicine, ask a pharmacist or a doctor.</p>
+        </details>
+
+        <details>
+          <summary>Do I need an account?</summary>
+          <p>Customers can search medicines and view pharmacies without logging in. Only pharmacies and admins log in.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- call to action -->
+    <section class="about-cta">
+      <div class="container">
+        <h2>Ready to find your medicine?</h2>
+        <p>Search once and see where it is available.</p>
+        <a href="../index.html" class="btn">Search now</a>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer">
@@ -41,5 +188,6 @@
     </div>
   </footer>
 
+  <script src="../js/main.js"></script>
 </body>
 </html>

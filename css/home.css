@@ -1,0 +1,263 @@
+
+.home .hero {
+  padding: 56px 0;
+}
+
+.home .hero-text {
+  background: rgba(255, 255, 255, 0.86);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(11, 85, 96, 0.18);
+}
+
+.home .hero h1 {
+  font-size: 38px;
+  line-height: 1.15;
+  margin-top: 0;
+}
+
+.home .hero-points {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 18px 0 0;
+  padding: 0;
+  font-size: 14px;
+  color: #0b5560;
+  font-weight: bold;
+}
+
+.home .hero-points li::before {
+  content: "\2713";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  margin-right: 6px;
+  text-align: center;
+  font-size: 11px;
+  border-radius: 50%;
+  background: #0e7c86;
+  color: white;
+}
+
+/* section headings */
+.home .section-head h2,
+.home .how-wrap h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.home .section-head h2::after,
+.home .how-wrap h2::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 4px;
+  background: #0e7c86;
+}
+
+.home .section-head {
+  gap: 12px;
+}
+
+.home .section-head > a {
+  white-space: nowrap;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #e3f4f4;
+}
+
+.home .section-head > a::after {
+  content: " \2192";
+}
+
+.home .section-mint .section-head > a {
+  background: white;
+}
+
+/* medicine tiles */
+.home .medicine-tile {
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.home .medicine-tile:hover,
+.home .pharmacy-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(11, 85, 96, 0.14);
+}
+
+.home .medicine-tile img {
+  width: 104px;
+  height: 104px;
+  padding: 12px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #eef8f8;
+}
+
+.home .medicine-tile h3 {
+  margin: 6px 0 6px;
+}
+
+.home .medicine-tile p {
+  margin: 0;
+  color: #0e7c86;
+  font-weight: bold;
+}
+
+/* pharmacy tiles */
+.home .pharmacy-tile {
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.home .avatar {
+  display: inline-block;
+  width: 54px;
+  height: 54px;
+  line-height: 54px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: #0e7c86;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.home .pharmacy-tile h3 {
+  margin: 0 0 6px;
+}
+
+.home .pharmacy-tile .place {
+  margin: 0 0 12px;
+  color: #4d6a72;
+}
+
+.home .pharmacy-tile .hours {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #e3f4f4;
+  color: #0b5560;
+  font-size: 14px;
+}
+
+/* how it works */
+.home .how-wrap {
+  text-align: center;
+}
+
+.home .how-wrap h2::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home .how {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 34px 0 0;
+  padding: 0;
+}
+
+.home .how li {
+  position: relative;
+}
+
+.home .how li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: calc(50% + 40px);
+  width: calc(100% - 80px + 24px);
+  border-top: 3px dotted #9ed3d6;
+}
+
+.home .how-num {
+  display: block;
+  width: 56px;
+  height: 56px;
+  line-height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #0e7c86;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  box-shadow: 0 0 0 6px #e3f4f4;
+}
+
+.home .how h3 {
+  margin: 0 0 6px;
+}
+
+.home .how p {
+  margin: 0;
+  color: #4d6a72;
+}
+
+/* call to action band */
+.home .cta-band {
+  background: linear-gradient(135deg, #0b5560, #0e7c86);
+  color: white;
+  padding: 44px 0;
+}
+
+.home .cta-band .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.home .cta-band h2 {
+  margin: 0 0 6px;
+}
+
+.home .cta-band p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.home .cta-band .btn {
+  background: white;
+  color: #0b5560;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.home .cta-band .btn:hover {
+  background: #e3f4f4;
+}
+
+/* tablet and phone */
+@media (max-width: 800px) {
+  .home .hero .container {
+    grid-template-columns: 1fr;
+  }
+
+  .home .how {
+    grid-template-columns: 1fr;
+  }
+
+  .home .how li:not(:last-child)::after {
+    display: none;
+  }
+
+  .home .cta-band .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 550px) {
+  .home .hero h1 {
+    font-size: 30px;
+  }
+}

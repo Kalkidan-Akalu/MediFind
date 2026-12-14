@@ -13,6 +13,7 @@ body {
 
 img {
   max-width: 100%;
+  height: auto;
 }
 
 a {
@@ -67,12 +68,12 @@ a {
 }
 
 .btn:hover {
-  background-color: #0b5560;
+  background-color: #370b60;
 }
 
 /* navbar */
 .navbar {
-  background-color: white;
+  background-color:#0e7c86;
   border-bottom: 1px solid #ddd;
 }
 
@@ -86,7 +87,7 @@ a {
 .logo {
   font-size: 24px;
   font-weight: bold;
-  color: #0e7c86;
+  color: #f8f4f5;
 }
 
 .nav-links {
@@ -95,16 +96,20 @@ a {
 }
 
 .nav-links a {
-  color: #15323a;
+  color: white;
 }
 
 .nav-links a:hover {
-  color: #0e7c86;
+  color: #200e86;
 }
 
 /* hero */
 .hero {
-  background-color: #e3f4f4;
+  background-image: url("../images/hero.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 300px;
   padding: 50px 0;
   
 }
@@ -653,14 +658,60 @@ a {
   color: white;
 }
 
+/* category tiles */
+.home .category-tiles {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.home .category-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 10px;
+  text-align: center;
+  color: #15323a;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.home .category-tile:hover {
+  transform: translateY(-4px);
+  border-color: #0e7c86;
+  box-shadow: 0 10px 22px rgba(11, 85, 96, 0.14);
+}
+
+.home .cat-icon {
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
+  font-size: 28px;
+  border-radius: 50%;
+  background: #e3f4f4;
+}
+
+.home .cat-name {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+
 /* tablet */
 @media (max-width: 800px) {
+    .home .category-tiles {
+    grid-template-columns: repeat(4, 1fr);
+  }
   .hero .container,
   .content,
   .medicine-details,
   .medicine-meta {
     grid-template-columns: 1fr;
   }
+
 
   .medicine-card {
     grid-template-columns: 1fr;
@@ -680,6 +731,9 @@ a {
 
 /* phone */
 @media (max-width: 550px) {
+    .home .category-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .grid-3,
   .grid-4 {
     grid-template-columns: 1fr;
@@ -694,4 +748,23 @@ a {
     height: auto;
     padding: 10px 20px;
   }
+  a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #f5a623;
+    outline-offset: 3px;
+}
+.availability-notice {
+    background-color: #fff4d6;
+    border-left: 5px solid #e5a000;
+    padding: 15px 0;
+}
+
+.availability-notice p {
+    color: #654b12;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
 }
