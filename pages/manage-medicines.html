@@ -29,11 +29,13 @@
       </div>
 
     <div id="saved-notice" class="dash-box">
-        <p><strong>Updated:</strong> Medicine details have been updated in your pharmacy listing. <a href="#">Dismiss</a></p>
+        <p><strong>Updated:</strong> Medicine details have been updated in your pharmacy listing.
+             <a href="#">Dismiss</a></p>
       </div>
 
       <div id="deleted-notice" class="dash-box">
-        <p><strong>Removed:</strong> The selected medicine has been removed from your active stock list. <a href="#">Dismiss</a></p>
+        <p><strong>Removed:</strong> The selected medicine has been removed from your active stock list.
+             <a href="#">Dismiss</a></p>
       </div>
 
       <div class="dash-box">
@@ -243,12 +245,22 @@
                 <details>
                   <summary class="small-btn">Edit</summary>
                   <form class="dash-form" action="#saved-notice">
-                    <div class="form-row"><label>Medicine Name</label><input type="text" value="Amoxicillin 500mg" required></div>
-                    <div class="form-row"><label>Price (ETB)</label><input type="number" value="250" min="0" required></div>
-                    <div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div>
-                    <div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div>
+                    <div class="form-row"><label>Medicine Name</label>
+                        <input type="text" value="Amoxicillin 500mg" required></div>
+                    <div class="form-row"><label>Price (ETB)</label>
+                        <input type="number" value="250" min="0" required></div>
+                    <div class="form-row"><label>Availability</label>
+                        <select>
+                            <option selected>Available</option><option>Out of stock</option>
+                        </select>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn">Save Changes</button>
+                    </div>
                   </form>
                 </details>
+
                 <details>
                   <summary class="small-btn delete-btn">Delete</summary>
                   <form action="#deleted-notice">
@@ -267,9 +279,16 @@
                 <details>
                   <summary class="small-btn">Edit</summary>
                   <form class="dash-form" action="#saved-notice">
-                    <div class="form-row"><label>Medicine Name</label><input type="text" value="Azithromycin 500mg" required></div>
-                    <div class="form-row"><label>Price (ETB)</label><input type="number" value="320" min="0" required></div>
-                    <div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div>
+                    <div class="form-row"><label>Medicine Name</label>
+                        <input type="text" value="Azithromycin 500mg" required></div>
+                    <div class="form-row"><label>Price (ETB)</label>
+                        <input type="number" value="320" min="0" required></div>
+                    <div class="form-row"><label>Availability</label>
+                        <select>
+                            <option selected>Available</option><option>Out of stock</option>
+                        </select>
+                    </div>
+                    
                     <div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div>
                   </form>
                 </details>
@@ -504,7 +523,7 @@
         </table>
       </div>
 
-      
+
     </main>
   </div>
 
