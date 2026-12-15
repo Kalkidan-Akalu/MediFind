@@ -127,3 +127,76 @@
   box-shadow: 0 3px 10px rgba(0,0,0,0.05);
   transition: 0.3s;
 }
+.pharmacy-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 14px rgba(0,0,0,0.09);
+}
+
+/* pharmacy logo */
+.pharmacy-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e0f5eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #169b55;
+}
+
+.pharmacy-logo.blue {
+  background: #e2efff;
+  color: #2680c9;
+}
+
+.pharmacy-logo.red {
+  background: #ffe7e7;
+  color: #ef6060;
+}
+
+/* pharmacy information */
+.pharmacy-info h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.pharmacy-info p {
+  color: #738599;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+/* pharmacy price */
+.pharmacy-price h3 {
+  color: #087f8c;
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+/* view pharmacy button */
+.view-btn {
+  background-color: #160799;
+  color: white;
+  padding: 11px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  text-align: center;
+  font-size: 13px;
+}
+
+.view-btn:hover {
+  background: #051677;
+}
+
+/* back button */
+.back-section {
+  margin: 30px 0;
+}
+
+.back-btn {
+  text-decoration: none;
+  color: #087f8c;
+  font-size: 14px;
+  font-weight: bold;
+}
