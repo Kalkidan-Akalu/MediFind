@@ -3,147 +3,144 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MediFind - Contact Us</title>
+  <title>Contact Us - MedFind</title>
   <link rel="stylesheet" href="contact.css" />
-  <link rel="stylesheet" href="https://cloudflare.com" />
 </head>
 <body>
 
+  <!-- Top Navigation Bar -->
   <header class="navbar">
-    <div class="container nav-content">
-      <a href="#" class="logo">
-        <i class="fa-solid fa-shield-heart"></i> 
-MediFind</a>
- 
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">+</span> MedFind
+      </a>
       <nav class="nav-links">
-        <a href="#">Home</a>
-        <a href="#">Medicines</a>
+        <a href="index.html">Home</a>
+        <a href="medicines.html">Medicines</a>
         <a href="pharmacies.html">Pharmacies</a>
+        <a href="about.html">About</a>
         <a href="contact.html" class="active">Contact</a>
       </nav>
-
       <div class="nav-actions">
         <a href="login.html" class="btn-outline">Login</a>
-        <a href="#" class="btn-primary">Sign Up</a>
+        <a href="signup.html" class="btn-primary">Sign Up</a>
       </div>
     </div>
   </header>
-  
+
+  <!-- Hero Section -->
   <section class="contact-hero">
     <div class="container">
-      <h1>Get in Touch With Us</h1>
-      <p>Have questions about medicine availability, pharmacy registration, or support? Send us a message.</p>
+      <h1>Get in Touch with MedFind</h1>
+      <p>Have questions about medicine availability, pharmacy partnerships, or technical support? We are here to help.</p>
     </div>
   </section>
 
-  <main class="container contact-main">
-    <div class="contact-grid">
+  <!-- Main Contact Content -->
+  <main class="container contact-grid">
+    
+    <!-- Left Column: Contact Form Card -->
+    <div class="card form-card">
+      <h2>Send Us a Message</h2>
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="e.g., Abebe Kebede" required />
+        </div>
 
-      <div class="contact-info-card">
-        <h2>Contact Information</h2>
-        <p class="info-subtitle">Reach out directly or visit our support office in Addis Ababa.</p>
-
-        <div class="info-item">
-          <div class="icon-box">
-            <i class="fa-solid fa-location-dot"></i>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="name@example.com" required />
           </div>
-          <div>
-            <h4>Office Address</h4>
-            <p>Bole Medhanialem, Addis Ababa, Ethiopia</p>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+251 911 000 000" />
           </div>
         </div>
 
+        <div class="form-group">
+          <label for="subject">Inquiry Type</label>
+          <select id="subject" required>
+            <option value="">Select a topic...</option>
+            <option value="medicine">Medicine Search & Availability</option>
+            <option value="pharmacy">Register a Pharmacy</option>
+            <option value="support">Technical Support</option>
+            <option value="other">General Feedback</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary btn-block">Send Message</button>
+        <p id="formFeedback" class="feedback-msg"></p>
+      </form>
+    </div>
+
+    <!-- Right Column: Contact Details & Support Info -->
+    <div class="info-column">
+      <div class="card info-card">
+        <h3>Contact Information</h3>
         <div class="info-item">
-          <div class="icon-box">
-            <i class="fa-solid fa-phone"></i>
-          </div>
+          <span class="info-icon">📍</span>
           <div>
-            <h4>Phone Number</h4>
+            <strong>Head Office</strong>
+            <p>Bole Sub-City, Addis Ababa, Ethiopia</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">📞</span>
+          <div>
+            <strong>Phone Support</strong>
             <p>+251 911 234 567</p>
-            <p>+251 922 765 432</p>
+            <p>+251 922 345 678</p>
           </div>
         </div>
-
         <div class="info-item">
-          <div class="icon-box">
-            <i class="fa-regular fa-envelope"></i>
-          </div>
+          <span class="info-icon">✉️</span>
           <div>
-            <h4>Email Support</h4>
-            <p>support@medifind.et</p>
+            <strong>Email</strong>
+            <p>support@medfind.et</p>
+            <p>partners@medfind.et</p>
           </div>
         </div>
-
         <div class="info-item">
-          <div class="icon-box">
-            <i class="fa-regular fa-clock"></i>
-          </div>
+          <span class="info-icon">🕒</span>
           <div>
-            <h4>Working Hours</h4>
+            <strong>Working Hours</strong>
             <p>Mon – Sat: 8:00 AM – 8:00 PM</p>
           </div>
         </div>
       </div>
 
-      <div class="contact-form-card">
-        <h2>Send Us a Message</h2>
-        <form action="#" method="POST" class="contact-form">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="fullname">Full Name</label>
-              <input type="text" id="fullname" placeholder="Enter your full name" required />
-            </div>
-
-            <div class="form-group">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" placeholder="Enter your email" required />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="subject">Subject</label>
-            <select id="subject" required>
-              <option value="">Select a topic...</option>
-              <option value="medicine">Medicine Inquiry</option>
-              <option value="pharmacy">Register a Pharmacy</option>
-              <option value="support">Technical Support</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn-submit">
-            <i class="fa-regular fa-paper-plane"></i> Send Message
-          </button>
-        </form>
+      <div class="card partner-card">
+        <h3>Are You a Pharmacy Owner?</h3>
+        <p>List your inventory on MedFind so patients nearby can find medicines in stock at your branch.</p>
+        <a href="login.html" class="btn-outline">Partner With Us</a>
       </div>
-
     </div>
+
   </main>
 
+  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-content">
-      <div class="footer-logo">
-        <i class="fa-solid fa-shield-heart"></i> MediFind
+      <div class="footer-brand">
+        <span class="logo-icon">+</span> MedFind
       </div>
       <div class="footer-links">
-        <a href="#">Home</a>
-        <a href="#">Medicines</a>
+        <a href="about.html">About</a>
         <a href="pharmacies.html">Pharmacies</a>
         <a href="contact.html">Contact</a>
+        <a href="#">Privacy Policy</a>
       </div>
-      <div class="footer-socials">
-        <a href="#"><i class="fa-brands fa-facebook"></i></a>
-        <a href="#"><i class="fa-brands fa-twitter"></i></a>
-        <a href="#"><i class="fa-brands fa-telegram"></i></a>
-      </div>
+      <p class="copyright">&copy; 2026 MedFind. All rights reserved.</p>
     </div>
   </footer>
 <script src="../js/main.js"></script>
-<script src="../js/contact.js"></script>
+  <script src="contact.js"></script>
 </body>
 </html>
