@@ -44,21 +44,28 @@
                 <h3>Filter Results</h3>
 
                 <div class="filter-group">
-                    <h4>Price Range (ETB)</h4>
+    <h4>Price Range (ETB)</h4>
 
-                    <label>
-                        <input type="checkbox">0 - 50</label>                        
-                  
-                    <label>
-                        <input type="checkbox">51 - 100</label>
-                        
-                    <label>
-                        <input type="checkbox">101 - 150</label>
+    <label>
+        <input type="checkbox" name="priceRange" value="0-50">
+        0 - 50
+    </label>
 
-                    <label>
-                        <input type="checkbox">151+</label>
-                                            
-                </div>
+    <label>
+        <input type="checkbox" name="priceRange" value="51-100">
+        51 - 100
+    </label>
+
+    <label>
+        <input type="checkbox" name="priceRange" value="101-150">
+        101 - 150
+    </label>
+
+    <label>
+        <input type="checkbox" name="priceRange" value="151+">
+        151+
+    </label>
+</div>
 
                 <div class="filter-group">
                     <h4>Availability</h4>
@@ -185,52 +192,118 @@
   </footer>
 
   <script src="../js/main.js"></script>
-  <script>
+ <script>
+const medicineCards = Array.from(
+    document.querySelectorAll(".medicine-card")
+);
 
-const medicineCards = document.querySelectorAll(".medicine-card");
-const paginationLinks = document.querySelectorAll("#pagination a");
+const pagination = document.getElementById("pagination");
+const clearButton = document.getElementById("clearFilters");
+
 const itemsPerPage = 2;
-function showPage(pageNumber) {
 
-    medicineCards.forEach(function(card, index) {
-        if (
-            index >= (pageNumber - 1) * itemsPerPage &&
-            index < pageNumber * itemsPerPage
-        ) {
+let currentPage = 1;
+let filteredCards = [...medicineCards];
 
-            card.style.display = "grid";
-        } else {
-            card.style.display = "none";
+function filterMedicines() {
+
+    const selectedPrices = Array.from(
+        document.querySelectorAll('input[name="priceRange"]:checked')
+    ).map(input => input.value);
+
+    filteredCards = medicineCards.filter(card => {
+
+        const price = Number(card.dataset.price);
+
+        // If no price range is selected, show all prices
+        if (selectedPrices.length === 0) {
+            return true;
         }
+
+        return selectedPrices.some(range => {
+
+            if (range === "151+") {
+                return price >= 151;
+            }
+
+            const [min, max] = range.split("-").map(Number);
+
+            return price >= min && price <= max;
+        });
     });
-    paginationLinks.forEach(function(link, index) {
-        link.classList.remove("active");
-        if (index === pageNumber - 1) {
-            link.classList.add("active");
-        }
-    });
+
+    currentPage = 1;
+    displayMedicines();
 }
 
-paginationLinks.forEach(function(link, index) {
-    link.addEventListener("click", function(event) {
-        event.preventDefault();
-        showPage(index + 1);
-    });
-});
-showPage(1);
-</script>
-<script>
-document.getElementById("clearFilters").addEventListener("click", function() {
+function displayMedicines() {
 
-    document.querySelectorAll(".filters input").forEach(function(input) {
+    medicineCards.forEach(card => {
+        card.style.display = "none";
+    });
+
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+
+    filteredCards.slice(start, end).forEach(card => {
+        card.style.display = "grid";
+    });
+
+    displayPagination();
+}
+
+function displayPagination() {
+
+    const totalPages = Math.ceil(
+        filteredCards.length / itemsPerPage
+    );
+
+    pagination.innerHTML = "";
+
+    for (let i = 1; i <= totalPages; i++) {
+
+        const link = document.createElement("a");
+
+        link.href = "#";
+        link.textContent = i;
+
+        if (i === currentPage) {
+            link.classList.add("active");
+        }
+
+        link.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            currentPage = i;
+            displayMedicines();
+        });
+
+        pagination.appendChild(link);
+    }
+}
+
+// Listen for price selection
+document.querySelectorAll('input[name="priceRange"]').forEach(input => {
+    input.addEventListener("change", filterMedicines);
+});
+
+// Clear all price selections
+clearButton.addEventListener("click", function() {
+
+    document.querySelectorAll(".filters input").forEach(input => {
         input.checked = false;
     });
 
-    document.querySelectorAll(".filters select").forEach(function(select) {
+    document.querySelectorAll(".filters select").forEach(select => {
         select.selectedIndex = 0;
     });
 
+    filterMedicines();
 });
+
+// Initial display
+displayMedicines();
+
 </script>
 </body>
 </html>
