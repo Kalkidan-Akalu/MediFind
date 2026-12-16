@@ -29,11 +29,13 @@
       </div>
 
     <div id="saved-notice" class="dash-box">
-        <p><strong>Updated:</strong> Medicine details have been updated in your pharmacy listing. <a href="#">Dismiss</a></p>
+        <p><strong>Updated:</strong> Medicine details have been updated in your pharmacy listing.
+             <a href="#">Dismiss</a></p>
       </div>
 
       <div id="deleted-notice" class="dash-box">
-        <p><strong>Removed:</strong> The selected medicine has been removed from your active stock list. <a href="#">Dismiss</a></p>
+        <p><strong>Removed:</strong> The selected medicine has been removed from your active stock list.
+             <a href="#">Dismiss</a></p>
       </div>
 
       <div class="dash-box">
@@ -243,12 +245,22 @@
                 <details>
                   <summary class="small-btn">Edit</summary>
                   <form class="dash-form" action="#saved-notice">
-                    <div class="form-row"><label>Medicine Name</label><input type="text" value="Amoxicillin 500mg" required></div>
-                    <div class="form-row"><label>Price (ETB)</label><input type="number" value="250" min="0" required></div>
-                    <div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div>
-                    <div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div>
+                    <div class="form-row"><label>Medicine Name</label>
+                        <input type="text" value="Amoxicillin 500mg" required></div>
+                    <div class="form-row"><label>Price (ETB)</label>
+                        <input type="number" value="250" min="0" required></div>
+                    <div class="form-row"><label>Availability</label>
+                        <select>
+                            <option selected>Available</option><option>Out of stock</option>
+                        </select>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn">Save Changes</button>
+                    </div>
                   </form>
                 </details>
+
                 <details>
                   <summary class="small-btn delete-btn">Delete</summary>
                   <form action="#deleted-notice">
@@ -267,12 +279,20 @@
                 <details>
                   <summary class="small-btn">Edit</summary>
                   <form class="dash-form" action="#saved-notice">
-                    <div class="form-row"><label>Medicine Name</label><input type="text" value="Azithromycin 500mg" required></div>
-                    <div class="form-row"><label>Price (ETB)</label><input type="number" value="320" min="0" required></div>
-                    <div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div>
-                    <div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div>
+                    <div class="form-row"><label>Medicine Name</label>
+                        <input type="text" value="Azithromycin 500mg" required></div>
+                    <div class="form-row"><label>Price (ETB)</label>
+                        <input type="number" value="320" min="0" required></div>
+                    <div class="form-row"><label>Availability</label>
+                        <select>
+                            <option selected>Available</option><option>Out of stock</option>
+                        </select>
+                    </div> 
+                    <div class="form-buttons"><button type="submit" class="btn">Save Changes</button>
+                    </div>
                   </form>
                 </details>
+
                 <details>
                   <summary class="small-btn delete-btn">Delete</summary>
                   <form action="#deleted-notice">
@@ -315,25 +335,36 @@
                 <details>
                   <summary class="small-btn">Edit</summary>
                   <form class="dash-form" action="#saved-notice">
-                    <div class="form-row"><label>Medicine Name</label><input type="text" value="Metronidazole 400mg" required></div>
-                    <div class="form-row"><label>Price (ETB)</label><input type="number" value="90" min="0" required></div>
-                    <div class="form-row"><label>Availability</label><select><option>Available</option><option selected>Out of stock</option></select></div>
-                    <div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div>
+                    <div class="form-row"><label>Medicine Name</label>
+                        <input type="text" value="Metronidazole 400mg" required>
+                    </div>
+                    <div class="form-row"><label>Price (ETB)</label>
+                        <input type="number" value="90" min="0" required>
+                    </div>
+                    <div class="form-row"><label>Availability</label>
+                        <select>
+                            <option>Available</option><option selected>Out of stock</option>
+                        </select>
+                    </div>
+                    <div class="form-buttons"><button type="submit" class="btn">Save Changes</button>
+                    </div>
                   </form>
                 </details>
+
                 <details>
                   <summary class="small-btn delete-btn">Delete</summary>
                   <form action="#deleted-notice">
                     <p>Remove <strong>Metronidazole 400mg</strong> from stock?</p>
                     <button type="submit" class="small-btn delete-btn">Confirm Delete</button>
-                  </form>
-                </details>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="dash-box table-box" id="cat-vitamins">
+                     </form>
+                    </details>
+                     </td>
+                     </tr>
+                      </tbody>
+                        </table>
+                         </div>
+
+        <div class="dash-box table-box" id="cat-vitamins">
         <h2>🍊 Vitamins</h2>
         <table>
           <thead>
@@ -362,8 +393,30 @@
               <td>ETB 450</td>
               <td><span class="status active-status">Available</span></td>
               <td>
-                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Multivitamin"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="450"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
-                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Multivitamin</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+                <details>
+                    <summary class="small-btn">Edit</summary>
+                    <form class="dash-form" action="#saved-notice">
+                    <div class="form-row"><label>Medicine Name</label>
+                    <input type="text" value="Multivitamin"></div><div class="form-row">
+                    <label>Price (ETB)</label><input type="number" value="450"></div>
+                     <div class="form-row"><label>Availability</label>
+                    <select>
+                    <option selected>Available</option><option>Out of stock</option>
+                    </select>
+                    </div>
+                    <div class="form-buttons">
+                    <button type="submit" class="btn">Save Changes</button>
+                    </div>
+                    </form>
+                     </details>
+
+                <details>
+                <summary class="small-btn delete-btn">Delete</summary>
+                <form action="#deleted-notice"><p>Remove <strong>Multivitamin</strong>?</p>
+                <button type="submit" class="small-btn delete-btn">Confirm Delete</button>
+                </form>
+                </details>
+
               </td>
             </tr>
             <tr>
@@ -503,6 +556,233 @@
           </tbody>
         </table>
       </div>
+      <div class="dash-box table-box" id="cat-creams">
+        <h2>🧴 Creams &amp; Ointments</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Medicine Name</th>
+              <th>Type</th>
+              <th>Price (ETB)</th>
+              <th>Availability</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="medicine-details.html">Hydrocortisone Cream 1%</a></td>
+              <td>Cream</td>
+              <td>ETB 160</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Hydrocortisone Cream 1%"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="160"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Hydrocortisone Cream 1%</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+            <tr>
+              <td><a href="medicine-details.html">Clotrimazole Cream 1%</a></td>
+              <td>Cream</td>
+              <td>ETB 140</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Clotrimazole Cream 1%"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="140"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Clotrimazole Cream 1%</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+            <tr>
+              <td><a href="medicine-details.html">Diclofenac Gel 1%</a></td>
+              <td>Gel</td>
+              <td>ETB 230</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Diclofenac Gel 1%"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="230"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Diclofenac Gel 1%</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+            <tr>
+              <td><a href="medicine-details.html">Povidone-Iodine Ointment</a></td>
+              <td>Ointment</td>
+              <td>ETB 110</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Povidone-Iodine Ointment"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="110"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Povidone-Iodine Ointment</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dash-box table-box" id="cat-digestive">
+        <h2>🍵 Digestive Health</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Medicine Name</th>
+              <th>Type</th>
+              <th>Price (ETB)</th>
+              <th>Availability</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="medicine-details.html">Oral Rehydration Salts (ORS)</a></td>
+              <td>Sachets</td>
+              <td>ETB 25</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Oral Rehydration Salts (ORS)"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="25"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Oral Rehydration Salts (ORS)</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+            <tr>
+              <td><a href="medicine-details.html">Omeprazole 20mg</a></td>
+              <td>Capsules</td>
+              <td>ETB 170</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Omeprazole 20mg"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="170"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Omeprazole 20mg</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+            <tr>
+              <td><a href="medicine-details.html">Antacid Tablets</a></td>
+              <td>Chewable tablets</td>
+              <td>ETB 50</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Antacid Tablets"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="50"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Antacid Tablets</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+            <tr>
+              <td><a href="medicine-details.html">Loperamide 2mg</a></td>
+              <td>Capsules</td>
+              <td>ETB 80</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Loperamide 2mg"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="80"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Loperamide 2mg</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="dash-box table-box" id="cat-eye-ear">
+        <h2>👁 Eye &amp; Ear Drops</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Medicine Name</th>
+              <th>Type</th>
+              <th>Price (ETB)</th>
+              <th>Availability</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="medicine-details.html">Lubricating Eye Drops</a></td>
+              <td>Drops</td>
+              <td>ETB 190</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Lubricating Eye Drops"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="190"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Lubricating Eye Drops</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+            <tr>
+              <td><a href="medicine-details.html">Saline Eye Wash</a></td>
+              <td>Solution</td>
+              <td>ETB 150</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Saline Eye Wash"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="150"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Saline Eye Wash</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+            <tr>
+              <td><a href="medicine-details.html">Ear Wax Softening Drops</a></td>
+              <td>Drops</td>
+              <td>ETB 170</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Ear Wax Softening Drops"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="170"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Ear Wax Softening Drops</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+            <tr>
+              <td><a href="medicine-details.html">Antibiotic Eye Drops</a></td>
+              <td>Drops (Rx)</td>
+              <td>ETB 210</td>
+              <td><span class="status inactive-status">Out of stock</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Antibiotic Eye Drops"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="210"></div><div class="form-row"><label>Availability</label><select><option>Available</option><option selected>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Antibiotic Eye Drops</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dash-box table-box" id="cat-first-aid">
+        <h2>🩹 First Aid</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Medicine Name</th>
+              <th>Type</th>
+              <th>Price (ETB)</th>
+              <th>Availability</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="medicine-details.html">Adhesive Bandages (box)</a></td>
+              <td>Supplies</td>
+              <td>ETB 60</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Adhesive Bandages (box)"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="60"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Adhesive Bandages (box)</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+            <tr>
+              <td><a href="medicine-details.html">Sterile Gauze Pads</a></td>
+              <td>Supplies</td>
+              <td>ETB 90</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Sterile Gauze Pads"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="90"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Sterile Gauze Pads</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+            <tr>
+              <td><a href="medicine-details.html">Antiseptic Solution 100ml</a></td>
+              <td>Solution</td>
+              <td>ETB 120</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Antiseptic Solution 100ml"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="120"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Antiseptic Solution 100ml</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+            <tr>
+              <td><a href="medicine-details.html">Medical Tape</a></td>
+              <td>Supplies</td>
+              <td>ETB 50</td>
+              <td><span class="status active-status">Available</span></td>
+              <td>
+                <details><summary class="small-btn">Edit</summary><form class="dash-form" action="#saved-notice"><div class="form-row"><label>Medicine Name</label><input type="text" value="Medical Tape"></div><div class="form-row"><label>Price (ETB)</label><input type="number" value="50"></div><div class="form-row"><label>Availability</label><select><option selected>Available</option><option>Out of stock</option></select></div><div class="form-buttons"><button type="submit" class="btn">Save Changes</button></div></form></details>
+                <details><summary class="small-btn delete-btn">Delete</summary><form action="#deleted-notice"><p>Remove <strong>Medical Tape</strong>?</p><button type="submit" class="small-btn delete-btn">Confirm Delete</button></form></details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
 
       
     </main>

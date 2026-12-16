@@ -27,7 +27,7 @@
   <main>
     <section class="page-title">
       <div class="container">
-        <h1>Help</h1>
+        <h1>FAQ</h1>
         <p>Answers to common questions about using MediFind.</p>
       </div>
     </section>
@@ -78,8 +78,16 @@
           <summary>How do I add a medicine or update its price?</summary>
           <p>After logging in, open your dashboard. Use Add Medicine to list a new medicine, or Edit to change a price or availability.</p>
         </details>
-
-        <p class="help-note">Still need help? <a href="contact.html">Contact us</a></p>
+        <div class="faq-contact">
+    <h2>Still Need Help?</h2>
+    <p>
+        Couldn't find the answer you were looking for?
+        Our team is here to help you.
+    </p>
+    <a href="contact.html" class="btn">
+        Contact Us
+    </a>
+</div>
 
       </div>
     </section>
@@ -91,14 +99,31 @@
 
       <nav class="footer-links">
         <a href="about.html">About</a>
-        <a href="help.html">Help</a>
+
         <a href="contact.html">Contact</a>
       </nav>
 
       <p>&copy; 2026 MediFind. Prices and availability are for information only.</p>
     </div>
   </footer>
+<button class="back-to-top" id="backToTop">
+    ↑ Back to Top
+</button>
+  <script>
 
-  <script src="../js/main.js"></script>
+ const backToTop = document.getElementById("backToTop");
+ window.addEventListener("scroll", function() {
+    if (window.scrollY > 300) {
+        backToTop.style.display = "block";
+    } else {
+        backToTop.style.display = "none";  }
+});
+backToTop.addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+</script>
 </body>
 </html>

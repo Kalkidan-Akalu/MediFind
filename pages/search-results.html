@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - MediFind</title>
+  <title>Search Results - MediFind</title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -37,38 +37,48 @@
 
             <!-- Sidebar Filters -->
             <aside class="filters">
+                <button type="button" id="clearFilters" class="btn">
+                    Clear Filters
+                 </button>
 
                 <h3>Filter Results</h3>
 
                 <div class="filter-group">
-                    <h4>Price Range (ETB)</h4>
+    <h4>Price Range (ETB)</h4>
 
-                    <label>
-                        <input type="checkbox">0 - 20</label>                        
-                  
-                    <label>
-                        <input type="checkbox">21 - 40</label>
-                        
-                    <label>
-                        <input type="checkbox">41 - 60</label>
+    <label>
+        <input type="checkbox" name="priceRange" value="0-50">
+        0 - 50
+    </label>
 
-                    <label>
-                        <input type="checkbox">61+</label>
-                                            
-                </div>
+    <label>
+        <input type="checkbox" name="priceRange" value="51-100">
+        51 - 100
+    </label>
+
+    <label>
+        <input type="checkbox" name="priceRange" value="101-150">
+        101 - 150
+    </label>
+
+    <label>
+        <input type="checkbox" name="priceRange" value="151+">
+        151+
+    </label>
+</div>
 
                 <div class="filter-group">
                     <h4>Availability</h4>
 
-                    <label>
-                        <input type="checkbox" checked>
-                        Available (10)
-                    </label>
+                   <div class="filter-option">
+    <input type="radio" name="availability" id="inStock" value="in-stock">
+    <label for="inStock">In Stock</label>
+</div>
 
-                    <label>
-                        <input type="checkbox">
-                        Out of Stock (2)
-                    </label>
+<div class="filter-option">
+    <input type="radio" name="availability" id="outOfStock" value="out-of-stock">
+    <label for="outOfStock">Out of Stock</label>
+</div>
                 </div>
 
                 <div class="filter-group">
@@ -87,7 +97,7 @@
 
             <section class="results">
               
-                <div class="medicine-card">
+                <div class="medicine-card" data-price="100">
 
                     <div class="medicine-image">
                         <img src="../images/paracetamol1.png"
@@ -110,7 +120,7 @@
 
                 </div>
           
-                <div class="medicine-card">
+                <div class="medicine-card" data-price="150">
 
                     <div class="medicine-image">
                         <img src="../images/paracetamol2.png"
@@ -133,7 +143,7 @@
 
                 </div>
               
-                <div class="medicine-card">
+                <div class="medicine-card" data-price="160">
 
                     <div class="medicine-image">
                         <img src="../images/paracetamol3.png"
@@ -157,7 +167,7 @@
                 </div>
 
                 <!-- Pagination -->
-                <div class="pagination">
+                <div class="pagination" id="pagination">
                     <a href="#" class="active">1</a>
                   <a href="#">2</a>
                 </div>
@@ -173,7 +183,7 @@
 
       <nav class="footer-links">
         <a href="about.html">About</a>
-        <a href="help.html">Help</a>
+        <a href="help.html">FAQ</a>
         <a href="contact.html">Contact</a>
       </nav>
 
@@ -182,5 +192,118 @@
   </footer>
 
   <script src="../js/main.js"></script>
+ <script>
+const medicineCards = Array.from(
+    document.querySelectorAll(".medicine-card")
+);
+
+const pagination = document.getElementById("pagination");
+const clearButton = document.getElementById("clearFilters");
+
+const itemsPerPage = 2;
+
+let currentPage = 1;
+let filteredCards = [...medicineCards];
+
+function filterMedicines() {
+
+    const selectedPrices = Array.from(
+        document.querySelectorAll('input[name="priceRange"]:checked')
+    ).map(input => input.value);
+
+    filteredCards = medicineCards.filter(card => {
+
+        const price = Number(card.dataset.price);
+
+        // If no price range is selected, show all prices
+        if (selectedPrices.length === 0) {
+            return true;
+        }
+
+        return selectedPrices.some(range => {
+
+            if (range === "151+") {
+                return price >= 151;
+            }
+
+            const [min, max] = range.split("-").map(Number);
+
+            return price >= min && price <= max;
+        });
+    });
+
+    currentPage = 1;
+    displayMedicines();
+}
+
+function displayMedicines() {
+
+    medicineCards.forEach(card => {
+        card.style.display = "none";
+    });
+
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+
+    filteredCards.slice(start, end).forEach(card => {
+        card.style.display = "grid";
+    });
+
+    displayPagination();
+}
+
+function displayPagination() {
+
+    const totalPages = Math.ceil(
+        filteredCards.length / itemsPerPage
+    );
+
+    pagination.innerHTML = "";
+
+    for (let i = 1; i <= totalPages; i++) {
+
+        const link = document.createElement("a");
+
+        link.href = "#";
+        link.textContent = i;
+
+        if (i === currentPage) {
+            link.classList.add("active");
+        }
+
+        link.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            currentPage = i;
+            displayMedicines();
+        });
+
+        pagination.appendChild(link);
+    }
+}
+
+// Listen for price selection
+document.querySelectorAll('input[name="priceRange"]').forEach(input => {
+    input.addEventListener("change", filterMedicines);
+});
+
+// Clear all price selections
+clearButton.addEventListener("click", function() {
+
+    document.querySelectorAll(".filters input").forEach(input => {
+        input.checked = false;
+    });
+
+    document.querySelectorAll(".filters select").forEach(select => {
+        select.selectedIndex = 0;
+    });
+
+    filterMedicines();
+});
+
+// Initial display
+displayMedicines();
+
+</script>
 </body>
 </html>

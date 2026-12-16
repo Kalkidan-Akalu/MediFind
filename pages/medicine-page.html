@@ -218,7 +218,7 @@
           </div>
  <div class="med-grid">
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb"><img src="../images/cetirizine.png" alt="Cetirizine 10mg" class="medicine-image"></span>
+              <span class="med-thumb"><img src="../images/cetirizine.png" alt="Cetirizine 10mg"></span>
               <h3>Cetirizine 10mg</h3>
               <span class="med-type">Tablets</span>
               <p>Relieves sneezing, itching and watery eyes.</p>
@@ -264,7 +264,7 @@
 
           <div class="med-grid">
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">🌡</span>
+              <span class="med-thumb"><img src="../images/cough-syrup.png" alt="Cough Syrup 100ml"></span>
               <h3>Cough Syrup 100ml</h3>
               <span class="med-type">Syrup</span>
               <p>Eases cough and throat irritation.</p>
@@ -310,7 +310,7 @@
 
           <div class="med-grid">
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">🧴</span>
+              <span class="med-thumb"><img src="../images/hydrocortisone.png" alt="Hydrocortisone Cream 1%"></span>
               <h3>Hydrocortisone Cream 1%</h3>
               <span class="med-type">Cream</span>
               <p>For mild skin irritation and itching.</p>
@@ -355,7 +355,7 @@
 
           <div class="med-grid">
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">🍵</span>
+              <span class="med-thumb"><img src="../images/oral rehydration.png" alt="Oral Rehydration Salts (ORS)"></span>
               <h3>Oral Rehydration Salts (ORS)</h3>
               <span class="med-type">Sachets</span>
               <p>Replaces fluids lost with diarrhea.</p>
@@ -401,7 +401,7 @@
 
           <div class="med-grid">
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">👁</span>
+              <span class="med-thumb"><img src="../images/lubricating.png" alt="Lubricating Eye Drops"></span>
               <h3>Lubricating Eye Drops</h3>
               <span class="med-type">Drops</span>
               <p>Relieves dry, tired eyes.</p>
@@ -447,7 +447,7 @@
 
           <div class="med-grid">
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">🩹</span>
+              <span class="med-thumb"><img src="../images/adhesive bandages.png" alt="Adhesive Bandages (box)"></span>
               <h3>Adhesive Bandages (box)</h3>
               <span class="med-type">Supplies</span>
               <p>Covers and protects small cuts.</p>
@@ -493,7 +493,7 @@
 
           <div class="med-grid">
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">🩸</span>
+              <span class="med-thumb"><img src="../images/metformin.png" alt="Metformin 500mg"></span>
               <h3>Metformin 500mg</h3>
               <span class="med-type">Tablets</span>
               <span class="rx">Prescription</span>
@@ -540,7 +540,7 @@
           </div>
  <div class="med-grid">
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">❤️</span>
+              <span class="med-thumb"><img src="../images/amlodipine.png" alt="Amlodipine 5mg"></span>
               <h3>Amlodipine 5mg</h3>
               <span class="med-type">Tablets</span>
               <span class="rx">Prescription</span>
@@ -644,13 +644,31 @@
 
       <nav class="footer-links">
         <a href="about.html">About</a>
-        <a href="help.html">Help</a>
+        <a href="help.html">FAQ</a>
         <a href="contact.html">Contact</a>
       </nav>
 
       <p>&copy; 2026 MediFind. Prices and availability are for information only.</p>
     </div>
   </footer>
+  <button class="back-to-top" id="backToTop">
+    ↑ Back to Top
+</button>
+ <script>
 
+const backToTop = document.getElementById("backToTop");
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 300) {
+        backToTop.style.display = "block";
+    } else {
+        backToTop.style.display = "none";  }
+});
+backToTop.addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+</script>
 </body>
 </html>
