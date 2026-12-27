@@ -83,9 +83,6 @@
   color: white;
 }
 
-.dash-box[id^="cat-"] {
-  scroll-margin-top: 75px;
-}
 /* stat cards */
 .stat-card {
   background-color: white;
