@@ -3,9 +3,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>update profile - MediFind</title>
+ <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
 </head>
 <body>
-    
+  <div class="dashboard">
+    <aside class="sidebar">
+      <a href="../index.html" class="logo">♥️ MediFind</a>
+
+      <nav class="sidebar-links">
+        <a href="pharmacy-dashboard.html">⌂ Dashboard</a>
+        <a href="add-medicine.html">✚ Add Medicine</a>
+        <a href="manage-medicines.html">▣ Manage Medicines</a>
+        <a href="update-profile.html" class="active">♙ Update Profile</a>
+        <a href="login.html">↪ Logout</a>
+      </nav>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-top">
+        <h1>Update Profile</h1>
+        <p>Keep your pharmacy details, address, and opening hours up to date.</p>
+      </div>
+
+      <div id="profile-saved" class="dash-box">
+        <p>
+          <span class="status active-status">Saved</span>
+          <strong>Profile updated:</strong> Your pharmacy listing details are ready for review.
+          <a href="#">Dismiss</a>
+        </p>
+      </div>
+
+      <div class="dash-box">
+        <form class="dash-form" action="#profile-saved">
+          <div class="form-row">
+            <label for="pharmacy-name">Pharmacy name</label>
+            <input type="text" id="pharmacy-name" name="pharmacy-name" value="MedPlus Pharmacy" required>
+          </div>
+
+          <div class="form-row">
+            <label for="license-number">License / Registration ID</label>
+            <input type="text" id="license-number" name="license-number" value="EFDA-PH-2048" required>
+          </div>
+
+          <div class="form-row">
+            <label for="city">City</label>
+            <select id="city" name="city">
+              <option value="Addis Ababa" selected>Addis Ababa</option>
+              <option value="Adama">Adama</option>
+              <option value="Bahir Dar">Bahir Dar</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="subcity">Sub-city / Area</label>
+            <input type="text" id="subcity" name="subcity" value="Bole" required>
+          </div>
+
+          <div class="form-row">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" value="+251 911 234567" required>
+          </div>
+
+          <div class="form-row">
+            <label for="email">Contact email</label>
+            <input type="email" id="email" name="email" value="contact@medplus.et" required>
+          </div>
+
+          <div class="form-row">
+            <label for="opening-hours">Opening hours</label>
+            <input type="text" id="opening-hours" name="opening-hours" value="Mon - Sun, 8:00 AM - 10:00 PM" required>
+          </div>
+
+          <div class="form-row">
+            <label for="listing-status">Listing status</label>
+            <select id="listing-status" name="listing-status">
+              <option value="active" selected>Active &amp; visible</option>
+              <option value="inactive">Temporarily hidden</option>
+            </select>
+          </div>
+
+          <div class="form-row full-row">
+            <label for="address-notes">Street address &amp; landmarks</label>
+            <textarea id="address-notes" name="address-notes" rows="3">Near Bole Medhanialem, main road entrance.</textarea>
+          </div>
+
+          <div class="form-row full-row">
+            <label for="about-pharmacy">About the pharmacy</label>
+            <textarea id="about-pharmacy" name="about-pharmacy" rows="4" placeholder="Share services like prescription counseling or delivery notes...">Licensed community pharmacy offering pain relief, antibiotics, vitamins, and basic diagnostics.</textarea>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" class="btn">Save Profile</button>
+            <a href="pharmacy-dashboard.html" class="btn btn-cancel">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
 </body>
 </html>
