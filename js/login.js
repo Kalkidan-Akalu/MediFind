@@ -13,11 +13,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const username = loginBox.querySelector('input[type="text"], input[type="email"]').value.trim();
     const password = loginBox.querySelector('input[type="password"]').value.trim();
 
-    if (role === "pharmacy" && username === "pharmacy1" && password === "123") {
+    if (role === "pharmacy" && username === "pharmacy1@pharmacy" && password === "123") {
       localStorage.setItem("medifind_role", "pharmacy");
       alert("Welcome Pharmacy! Redirecting...");
       window.location.href = "pharmacy-dashboard.html";
-    } else if (role === "admin" && username === "admin1" && password === "123") {
+    } else if (role === "admin" && username === "admin1@admin" && password === "123") {
       localStorage.setItem("medifind_role", "admin");
       alert("Welcome Admin! Redirecting...");
       window.location.href = "admin-dashboard.html";
