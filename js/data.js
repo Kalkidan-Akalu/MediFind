@@ -40,6 +40,6 @@ const listings = [
 
 // demo accounts (same ones login.js checks)
 const users = [
-  { username: "admin1", password: "123", role: "admin" },
-  { username: "pharmacy1", password: "123", role: "pharmacy", pharmacyId: 1 }
+  { username: "admin@medifind.com", password: "admin123", role: "admin" },
+  { username: "medplus@medifind.com", password: "pharmacy123", role: "pharmacy", pharmacyId: 1 }
 ];
