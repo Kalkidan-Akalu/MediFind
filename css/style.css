@@ -339,6 +339,10 @@ a {
   font-size: 11px;
   border-radius: 20px;
 }
+.unavailable {
+  color: #a32b1f;
+  font-weight: bold;
+}
 
 .details-btn {
   text-decoration: none;
@@ -638,7 +642,7 @@ a {
 }
 
 /* footer */
-.footer {
+.footer { 
   background-color: #0b5560;
   color: white;
   padding: 30px 0;
