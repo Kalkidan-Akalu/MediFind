@@ -159,23 +159,20 @@ th {
   font-size: 12px;
 }
 
-
 button {
   padding: 10px;
   margin-bottom: 10px;
   border: 1px solid teal;
   border-radius: 5px;
+  background-color: white;
   color: teal;
   cursor: pointer;
   width: 100%;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-button:hover {
-  background-color: teal;
-  color: white;
-}
-
-.actions button:first-of-type {
+button:hover,
+button:active {
   background-color: teal;
   color: white;
 }

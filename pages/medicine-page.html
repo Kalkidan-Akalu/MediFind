@@ -6,6 +6,7 @@
   <title>Medicines - MediFind</title>
  <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/medicines.css">
+
 </head>
 <body class="medicines-page">
 
@@ -226,7 +227,7 @@
             </a>
 
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">🌿</span>
+              <span class="med-thumb"><img src="../images/Loratadine 10mg.png" alt="loratadine 10mg"></span>
               <h3>Loratadine 10mg</h3>
               <span class="med-type">Tablets</span>
               <p>Antihistamine for hay fever and itching.</p>
@@ -549,7 +550,7 @@
             </a>
 
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">❤️</span>
+              <span class="med-thumb"><img src="../images/Atenolol 50mg.png" alt="Atenolol 50mg"></span>
               <h3>Atenolol 50mg</h3>
               <span class="med-type">Tablets</span>
               <span class="rx">Prescription</span>
@@ -558,7 +559,7 @@
             </a>
 
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">❤️</span>
+              <span class="med-thumb"><img src="../images/Losartan 50mg.png" alt="Losartan 50mg"></span>
               <h3>Losartan 50mg</h3>
               <span class="med-type">Tablets</span>
               <span class="rx">Prescription</span>
@@ -567,7 +568,8 @@
             </a>
 
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">❤️</span>
+              <span class="med-thumb"><img src="../images/Digital Blood Pressure Monitor.png" alt="Digital Blood Pressure Monitor">
+              </span>
               <h3>Digital Blood Pressure Monitor</h3>
               <span class="med-type">Device</span>
               <p>For measuring blood pressure at home.</p>
@@ -589,7 +591,7 @@
 
           <div class="med-grid">
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">👶</span>
+              <span class="med-thumb"><img src="../images/Paracetamol Syrup 120mg5ml.png" alt="Paracetamol Syrup 120mg/5ml"></span>
               <h3>Paracetamol Syrup 120mg/5ml</h3>
               <span class="med-type">Syrup</span>
               <p>Pain and fever relief for children.</p>
@@ -597,7 +599,7 @@
             </a>
 
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">👶</span>
+              <span class="med-thumb"><img src="../images/Zinc Dispersible Tablets 20mg.png" alt="Zinc Dispersible Tablets 20mg"></span>
               <h3>Zinc Dispersible Tablets 20mg</h3>
               <span class="med-type">Tablets</span>
               <p>Used with ORS for children with diarrhea.</p>
@@ -605,7 +607,7 @@
             </a>
 
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">👶</span>
+              <span class="med-thumb"><img src="../images/Diaper Rash Cream.png" alt="Diaper Rash Cream"></span>
               <h3>Diaper Rash Cream</h3>
               <span class="med-type">Cream</span>
               <p>Protects and soothes irritated skin.</p>
@@ -613,7 +615,7 @@
             </a>
 
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">👶</span>
+              <span class="med-thumb"><img src="../images/Vitamin D Drops for Infants.png" alt="Vitamin D Drops for Infants"></span>
               <h3>Vitamin D Drops for Infants</h3>
               <span class="med-type">Drops</span>
               <p>Supports healthy bone growth.</p>
@@ -635,7 +637,41 @@
         </p>
       </div>
     </section>
+<!-- Medicine Details Popup -->
+<div class="medicine-modal" id="medicineModal">
 
+    <div class="modal-content">
+
+        <button class="close-modal" id="closeModal">
+            &times;
+        </button>
+
+        <div class="modal-image" id="modalImage"></div>
+
+        <div class="modal-info">
+
+            <span class="modal-category" id="modalCategory"></span>
+
+            <h2 id="modalName"></h2>
+
+            <span class="med-type" id="modalType"></span>
+
+            <p id="modalDescription"></p>
+
+            <p id="modalPrescription"></p>
+
+            <h3 id="modalPrice"></h3>
+
+            <p class="modal-note">
+                Prices and availability are sample information.
+                Contact the pharmacy to confirm details.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
   </main>
 
   <footer class="footer">
@@ -654,21 +690,7 @@
   <button class="back-to-top" id="backToTop">
     ↑ Back to Top
 </button>
- <script>
-
-const backToTop = document.getElementById("backToTop");
-window.addEventListener("scroll", function() {
-    if (window.scrollY > 300) {
-        backToTop.style.display = "block";
-    } else {
-        backToTop.style.display = "none";  }
-});
-backToTop.addEventListener("click", function() {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
-</script>
+ 
+<script src="../js/medicine-detail.js"></script>
 </body>
 </html>
