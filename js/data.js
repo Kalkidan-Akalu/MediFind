@@ -16,7 +16,13 @@ const medicines = [
 const pharmacies = [
   { id: 1, name: "MedPlus Pharmacy", city: "Addis Ababa", area: "Bole", phone: "+251 911 234567", hours: "8:00 AM - 10:00 PM" },
   { id: 2, name: "HealthCare Pharmacy", city: "Addis Ababa", area: "Megenagna", phone: "+251 911 765432", hours: "8:00 AM - 11:00 PM" },
-  { id: 3, name: "LifeCare Pharmacy", city: "Adama", area: "Piassa", phone: "+251 911 987654", hours: "8:00 AM - 9:00 PM" }
+  { id: 3, name: "LifeCare Pharmacy", city: "Adama", area: "Piassa", phone: "+251 911 987654", hours: "8:00 AM - 9:00 PM" },
+  { id: 4, name: "CityMed Pharmacy", city: "Addis Ababa", area: "Mexico Square", phone: "+251 911 345678", hours: "8:00 AM - 10:00 PM" },
+  { id: 5, name: "WellCare Pharmacy", city: "Addis Ababa", area: "CMC", phone: "+251 911 456789", hours: "8:00 AM - 9:00 PM" },
+  { id: 6, name: "MediPlus Pharmacy", city: "Bahir Dar", area: "Kebele 14", phone: "+251 911 567890", hours: "8:00 AM - 9:00 PM" },
+  { id: 7, name: "HealthPlus Pharmacy", city: "Bahir Dar", area: "Papyrus Road", phone: "+251 911 678901", hours: "7:30 AM - 10:00 PM" },
+  { id: 8, name: "LifePlus Pharmacy", city: "Adama", area: "Main Road", phone: "+251 911 789012", hours: "8:00 AM - 9:00 PM" },
+  { id: 9, name: "CareFirst Pharmacy", city: "Adama", area: "Bus Station Area", phone: "+251 911 890123", hours: "8:00 AM - 10:00 PM" }
 ];
 
 // which pharmacy sells which medicine, at what price
