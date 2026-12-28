@@ -18,6 +18,7 @@
         <a href="admin-dashboard.html">Dashboard</a>
         <a href="manage-pharmacies.html">Manage Pharmacies</a>
         <a href="manage-users.html" class="active">Manage Users</a>
+        <a href="help.html">FAQ</a>
         <a href="login.html">Logout</a>
       </nav>
     </aside>
@@ -28,11 +29,10 @@
         <p>View and manage customer and pharmacy accounts.</p>
       </div>
 
-      <!-- add user form -->
       <div class="dash-box">
-        <h2>Add User</h2>
+        <h2 id="user-form-title">Add User</h2>
 
-        <form class="dash-form">
+        <form class="dash-form" id="user-form">
           <div class="form-row">
             <label for="fullname">Full name</label>
             <input type="text" id="fullname" name="fullname" placeholder="e.g. Abel Tesfaye" required>
@@ -52,18 +52,22 @@
           </div>
 
           <div class="form-row">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" required>
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
           </div>
 
-          <button type="submit" class="btn">Add User</button>
+          <div class="form-buttons">
+            <button type="submit" class="btn" id="user-save">Add User</button>
+            <button type="button" class="btn btn-cancel" id="user-cancel" style="display: none;">Cancel</button>
+          </div>
         </form>
       </div>
 
-      <!-- user list -->
       <div class="dash-box">
         <h2>All Users</h2>
-
         <div class="table-box">
           <table>
             <thead>
@@ -75,38 +79,7 @@
                 <th>Action</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>Abel Tesfaye</td>
-                <td>abel@example.com</td>
-                <td>Pharmacy</td>
-                <td><span class="status active-status">Active</span></td>
-                <td>
-                  <button class="small-btn">Edit</button>
-                  <button class="small-btn delete-btn">Delete</button>
-                </td>
-              </tr>
-              <tr>
-                <td>Selam Bekele</td>
-                <td>selam@example.com</td>
-                <td>Customer</td>
-                <td><span class="status active-status">Active</span></td>
-                <td>
-                  <button class="small-btn">Edit</button>
-                  <button class="small-btn delete-btn">Delete</button>
-                </td>
-              </tr>
-              <tr>
-                <td>Dawit Alemu</td>
-                <td>dawit@example.com</td>
-                <td>Pharmacy</td>
-                <td><span class="status inactive-status">Inactive</span></td>
-                <td>
-                  <button class="small-btn">Edit</button>
-                  <button class="small-btn delete-btn">Delete</button>
-                </td>
-              </tr>
-            </tbody>
+            <tbody id="user-body"></tbody>
           </table>
         </div>
       </div>
@@ -114,5 +87,7 @@
 
   </div>
 
+  <script src="../js/data.js"></script>
+  <script src="../js/admin.js"></script>
 </body>
 </html>

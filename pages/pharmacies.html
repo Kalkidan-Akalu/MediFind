@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pharmacies - MediFind</title>
-  
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/pharmacies.css">
 </head>
@@ -26,12 +25,12 @@
   </header>
 
   <main>
-    <section class="page-title">
+    <section class="pharmacy-banner">
       <div class="container">
         <h1>Find Pharmacies Near You</h1>
-        <p>Search by city or area to find pharmacies.</p>
+        <p>Search by city or area to discover pharmacies.</p>
 
-        <form class="pharmacy-search">
+        <form class="pharmacy-search" id="pharmacy-search">
           <label class="visually-hidden" for="city">City</label>
           <select id="city" name="city">
             <option value="">All cities</option>
@@ -40,8 +39,8 @@
             <option value="Bahir Dar">Bahir Dar</option>
           </select>
 
-          <label class="visually-hidden" for="area">Area</label>
-          <input type="search" id="area" name="area" placeholder="Area, e.g. Bole">
+          <label class="visually-hidden" for="area">Area or pharmacy name</label>
+          <input type="search" id="area" name="area" placeholder="Area or pharmacy name, e.g. Bole">
 
           <button type="submit" class="btn">Search</button>
         </form>
@@ -50,84 +49,11 @@
 
     <section class="section">
       <div class="container">
-        <p class="result-count">Showing 9 pharmacies</p>
+        <p class="result-count" id="result-count"></p>
 
-        <div class="grid grid-3">
+        <div class="pharmacy-grid" id="pharmacy-grid"></div>
 
-          <article class="pharmacy-item">
-            <h3>MedPlus Pharmacy</h3>
-            <p>Bole, Addis Ababa</p>
-            <p>+251 911 234567</p>
-            <p>8:00 AM - 10:00 PM</p>
-            <a href="pharmacy-details.html" class="btn">View Details</a>
-          </article>
-
-          <article class="pharmacy-item">
-            <h3>HealthCare Pharmacy</h3>
-            <p>Megenagna, Addis Ababa</p>
-            <p>+251 911 765432</p>
-            <p>8:00 AM - 11:00 PM</p>
-            <a href="pharmacy-details.html" class="btn">View Details</a>
-          </article>
-
-          <article class="pharmacy-item">
-            <h3>LifeCare Pharmacy</h3>
-            <p>Piassa, Addis Ababa</p>
-            <p>+251 911 987654</p>
-            <p>8:00 AM - 9:00 PM</p>
-            <a href="pharmacy-details.html" class="btn">View Details</a>
-          </article>
-
-                             <article class="pharmacy-item">
-            <h3>CityMed Pharmacy</h3>
-            <p>Mexico Square, Addis Ababa</p>
-            <p>+251 911 345678</p>
-            <p>8:00 AM - 10:00 PM</p>
-            <a href="pharmacy-details.html" class="btn">View Details</a>
-          </article>
-
-          <article class="pharmacy-item">
-            <h3>WellCare Pharmacy</h3>
-            <p>CMC, Addis Ababa</p>
-            <p>+251 911 456789</p>
-            <p>8:00 AM - 9:00 PM</p>
-            <a href="pharmacy-details.html" class="btn">View Details</a>
-          </article>
-
-          <article class="pharmacy-item">
-            <h3>MediPlus Pharmacy</h3>
-            <p>Kebele 14, Bahir Dar</p>
-            <p>+251 911 567890</p>
-            <p>8:00 AM - 9:00 PM</p>
-            <a href="pharmacy-details.html" class="btn">View Details</a>
-          </article>
-
-          <article class="pharmacy-item">
-            <h3>HealthPlus Pharmacy</h3>
-            <p>Papyrus Road, Bahir Dar</p>
-            <p>+251 911 678901</p>
-            <p>7:30 AM - 10:00 PM</p>
-            <a href="pharmacy-details.html" class="btn">View Details</a>
-          </article>
-
-          <article class="pharmacy-item">
-            <h3>LifePlus Pharmacy</h3>
-            <p>Main Road, Adama</p>
-            <p>+251 911 789012</p>
-            <p>8:00 AM - 9:00 PM</p>
-            <a href="pharmacy-details.html" class="btn">View Details</a>
-          </article>
-
-          <article class="pharmacy-item">
-            <h3>CareFirst Pharmacy</h3>
-            <p>Bus Station Area, Adama</p>
-            <p>+251 911 890123</p>
-            <p>8:00 AM - 10:00 PM</p>
-            <a href="pharmacy-details.html" class="btn">View Details</a>
-          </article>
-        </div>
-
-        <div class="no-pharmacies" hidden>
+        <div class="no-pharmacies" id="no-pharmacies" hidden>
           <h3>No pharmacies found</h3>
           <p>Try a different city or area.</p>
         </div>
@@ -149,8 +75,8 @@
     </div>
   </footer>
 
+  <script src="../js/data.js"></script>
   <script src="../js/main.js"></script>
-    <script src="../js/data.js"></script>
-  
+  <script src="../js/pharmacies.js"></script>
 </body>
 </html>
