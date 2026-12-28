@@ -10,6 +10,60 @@ function saveMedicines(medicines) {
   localStorage.setItem(MEDICINES_STORAGE_KEY, JSON.stringify(medicines));
 }
 
+function applySavedChanges() {
+
+    const overrides = JSON.parse(
+        localStorage.getItem(MEDICINE_OVERRIDES_KEY) || "{}"
+    );
+
+    const deleted = JSON.parse(
+        localStorage.getItem(DELETED_MEDICINES_KEY) || "[]"
+    );
+
+    document.querySelectorAll(".table-box table tbody tr").forEach(row => {
+
+        const nameCell = row.children[0];
+        if (!nameCell) return;
+
+        const originalName = nameCell.textContent.trim();
+        row.dataset.originalName = originalName;
+
+        // Keep deleted medicines hidden after refreshing
+        if (deleted.includes(originalName)) {
+            row.remove();
+            return;
+        }
+
+        // Restore previously saved changes
+        const saved = overrides[originalName];
+
+        if (saved) {
+
+            const link = nameCell.querySelector("a");
+
+            if (link) {
+                link.textContent = saved.name;
+            } else {
+                nameCell.textContent = saved.name;
+            }
+
+            row.children[2].textContent = `ETB ${saved.price}`;
+
+            const badge = row.querySelector(".status");
+
+            if (badge) {
+                const isOut = saved.status === "out-of-stock";
+
+                badge.textContent = isOut ? "Out of stock" : "Available";
+
+                badge.className = `status ${
+                    isOut ? "inactive-status" : "active-status"
+                }`;
+            }
+        }
+    });
+}
+
 let noticeTimer;
 
 function showNotice(id) {
