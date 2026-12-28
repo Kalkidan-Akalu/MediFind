@@ -1,5 +1,66 @@
 /* pharmacy details page */
 
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.open-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background-color: #e3f4f4;
+  color: #064653;
+}
+
+.open-badge.is-open {
+  background-color: #d9f2e3;
+  color: #17683d;
+}
+
+.open-badge.is-closed {
+  background-color: #fbe3e0;
+  color: #a32b1f;
+}
+
+/* switcher bar */
+.pharmacy-switcher {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 14px 0 4px;
+  scrollbar-width: thin;
+}
+
+.switcher-pill {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #b9dce2;
+  background-color: white;
+  color: #064653;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.switcher-pill:hover {
+  transform: translateY(-2px);
+  border-color: #0e7c86;
+}
+
+.switcher-pill.active {
+  background-color: #0e7c86;
+  border-color: #0e7c86;
+  color: white;
+}
+
+/* layout */
 .info-grid {
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -7,11 +68,17 @@
   align-items: start;
 }
 
+.sticky-box {
+  position: sticky;
+  top: 20px;
+}
+
 .info-box {
   background-color: white;
   border: 1px solid #ddd;
-  border-radius: 10px;
-  padding: 20px;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(6, 70, 83, 0.05);
 }
 
 .info-box h2 {
@@ -22,9 +89,110 @@
   margin: 0 0 10px;
 }
 
+.muted-note {
+  color: #567078;
+  font-size: 14px;
+}
+
+.phone-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mini-btn {
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid #0e7c86;
+  background-color: #eaf5fa;
+  color: #064653;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mini-btn:hover {
+  background-color: #0e7c86;
+  color: white;
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+
+.service-tag {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background-color: #f1f8fc;
+  color: #0b5560;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.info-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
 .btn-back {
-  display: inline-block;
-  margin-top: 10px;
+  background-color: white;
+  color: #0e7c86;
+  border: 1px solid #0e7c86;
+}
+
+/* stock controls */
+.stock-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+#med-search {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #c7d8dc;
+  border-radius: 10px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+#med-search:focus {
+  outline: none;
+  border-color: #0e7c86;
+  box-shadow: 0 0 0 3px rgba(14, 124, 134, 0.14);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid #d0e0e4;
+  background-color: #f9fcfc;
+  color: #064653;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-pill.active,
+.filter-pill:hover {
+  background-color: #0e7c86;
+  border-color: #0e7c86;
+  color: white;
 }
 
 /* medicine rows */
@@ -33,28 +201,69 @@
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  padding: 12px 0;
-  border-bottom: 1px solid #ddd;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 1px solid #e6eff1;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.med-row:last-child {
-  border-bottom: none;
+.med-row.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.med-row.is-visible:hover {
+  transform: translateY(-2px) scale(1.01);
+  border-color: #168f96;
+  box-shadow: 0 8px 20px rgba(6, 70, 83, 0.1);
 }
 
 .med-row h3 {
-  margin: 0 0 5px;
+  margin: 0 0 6px;
+}
+
+.med-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.med-type-label {
+  font-size: 12px;
+  color: #567078;
+}
+
+.rx-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #fff3cd;
+  color: #856404;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.med-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .med-price {
   font-weight: bold;
   color: #0e7c86;
+  white-space: nowrap;
 }
 
 /* stock labels */
 .stock {
   padding: 3px 10px;
   border-radius: 20px;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .in-stock {
@@ -67,13 +276,76 @@
   color: #a32b1f;
 }
 
+/* floating toast */
+.details-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background-color: #064653;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.details-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* phone */
 @media (max-width: 800px) {
   .info-grid {
     grid-template-columns: 1fr;
   }
 
+  .sticky-box {
+    position: static;
+  }
+
   .med-row {
     flex-wrap: wrap;
   }
+}
+.phone-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 70, 83, 0.45);
+}
+
+.phone-modal[hidden] {
+  display: none;
+}
+
+.phone-modal-box {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  width: min(90vw, 340px);
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+.phone-modal-box p {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0e7c86;
+  margin: 12px 0 18px;
+}
+
+.phone-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
 }
