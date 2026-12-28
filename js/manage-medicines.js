@@ -20,23 +20,7 @@ function applySavedChanges() {
         const originalName = nameCell.textContent.trim();
         row.dataset.originalName = originalName;
         if (deleted.includes(originalName)) {
-          if (!medId) {
-
-    const deleted = JSON.parse(
-        localStorage.getItem(DELETED_MEDICINES_KEY) || "[]"
-    );
-
-    const originalName = row.dataset.originalName || medName;
-
-    if (!deleted.includes(originalName)) {
-        deleted.push(originalName);
-    }
-
-    localStorage.setItem(
-        DELETED_MEDICINES_KEY,
-        JSON.stringify(deleted)
-    );
-}
+          
             row.remove();
             return;
         }
@@ -118,35 +102,27 @@ function wireRowActions(row) {
       } else if (nameCell) {
         nameCell.textContent = newName;
       }
-
       if (priceCell) priceCell.textContent = `ETB ${newPrice}`;
-
       const badge = statusCell ? statusCell.querySelector(".status") : null;
       if (badge) {
         badge.textContent = isOut ? "Out of stock" : "Available";
         badge.className = `status ${isOut ? "inactive-status" : "active-status"}`;
       }
-
       if (!row.dataset.medId) {
-
     const originalName = row.dataset.originalName;
-
     const overrides = JSON.parse(
         localStorage.getItem(MEDICINE_OVERRIDES_KEY) || "{}"
     );
-
     overrides[originalName] = {
         name: newName,
         price: newPrice,
         status: isOut ? "out-of-stock" : "available"
     };
-
     localStorage.setItem(
         MEDICINE_OVERRIDES_KEY,
         JSON.stringify(overrides)
     );
 }
-
       const stored = loadMedicines();
       const idx = stored.findIndex((m) => m.id === Number(row.dataset.medId));
       if (idx !== -1) {
@@ -155,33 +131,39 @@ function wireRowActions(row) {
         stored[idx].status = isOut ? "out-of-stock" : "available";
         saveMedicines(stored);
       }
-
       const details = editForm.closest("details");
       if (details) details.removeAttribute("open");
       showNotice("saved-notice");
     });
   }
-
   const deleteForm = row.querySelector("details form:not(.dash-form)");
   if (deleteForm) {
     deleteForm.addEventListener("submit", function (event) {
       event.preventDefault();
-
-      const medId = Number(row.dataset.medId);
-      const medName = nameCell ? nameCell.innerText.trim() : "";
-
-      row.remove();
-
-      const filtered = loadMedicines().filter((m) =>
-        medId ? m.id !== medId : m.name !== medName
-      );
-      saveMedicines(filtered);
-
-      showNotice("deleted-notice");
+     const medId = Number(row.dataset.medId);
+const medName = nameCell ? nameCell.innerText.trim() : "";
+if (!medId) {
+    const deleted = JSON.parse(
+        localStorage.getItem(DELETED_MEDICINES_KEY) || "[]"
+    );
+    const originalName = row.dataset.originalName || medName;
+    if (!deleted.includes(originalName)) {
+        deleted.push(originalName);
+    }
+    localStorage.setItem(
+        DELETED_MEDICINES_KEY,
+        JSON.stringify(deleted)
+    );
+}
+row.remove();
+const filtered = loadMedicines().filter((m) =>
+    medId ? m.id !== medId : m.name !== medName
+);
+saveMedicines(filtered);
+showNotice("deleted-notice");
     });
   }
 }
-
 function appendStoredMedicines() {
   const firstTbody = document.querySelector(".table-box table tbody");
   if (!firstTbody) return;
