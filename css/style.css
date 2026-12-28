@@ -771,6 +771,9 @@ select:focus-visible {
     line-height: 1.6;
     margin: 0;
 }
+.available.out-of-stock {
+  color: #b3261e;
+}
 /* Back to Top Button */
 
 .back-to-top {
