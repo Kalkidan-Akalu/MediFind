@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MedPlus Pharmacy - MediFind</title>
+  <title>Pharmacy Details - MediFind</title>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/pharmacy-details.css">
 </head>
-<body>
+<body class="pharmacy-details-page">
 
   <header class="navbar">
     <div class="container">
@@ -27,8 +27,16 @@
   <main>
     <section class="page-title">
       <div class="container">
-        <h1>MedPlus Pharmacy</h1>
-        <p>Bole, Addis Ababa</p>
+        <div class="title-row">
+          <div>
+            <h1 id="pharmacy-name">MedPlus Pharmacy</h1>
+            <p id="pharmacy-subtitle">Bole, Addis Ababa</p>
+          </div>
+          <span id="open-status" class="open-badge">Checking hours...</span>
+        </div>
+
+        <!-- Switch pharmacies without leaving the page -->
+        <nav id="pharmacy-switcher" class="pharmacy-switcher" aria-label="Switch pharmacy"></nav>
       </div>
     </section>
 
@@ -36,46 +44,53 @@
       <div class="container">
         <div class="info-grid">
 
-          
-          <div class="info-box">
+          <!-- Left column: pharmacy details & services -->
+          <aside class="info-box sticky-box">
             <h2>Pharmacy Information</h2>
-            <p><strong>Rating:</strong> ★ 4.5 (1.2k reviews)</p>
-            <p><strong>Address:</strong> Bole, Addis Ababa</p>
-            <p><strong>Phone:</strong> +251 911 234567</p>
-            <p><strong>Opening hours:</strong> 8:00 AM - 10:00 PM</p>
-            <a href="pharmacies.html" class="btn btn-back">Back to pharmacies</a>
-          </div>
+            <p id="pharmacy-rating"><strong>Rating:</strong> ★ 4.5 (1.2k reviews)</p>
+            <p id="pharmacy-address"><strong>Address:</strong> Bole, Addis Ababa</p>
+            <p id="pharmacy-city"><strong>City:</strong> Addis Ababa</p>
+            <p id="pharmacy-hours"><strong>Opening hours:</strong> 8:00 AM - 10:00 PM</p>
 
-        
+            <div class="phone-row">
+              <p id="pharmacy-phone"><strong>Phone:</strong> +251 911 234567</p>
+              <button type="button" id="copy-phone-btn" class="mini-btn">Copy</button>
+            </div>
+
+            <div class="service-tags" id="pharmacy-services"></div>
+
+            <div class="info-actions">
+              <a id="call-link" href="tel:+251911234567" class="btn">Call Pharmacy</a>
+              <a href="pharmacies.html" class="btn btn-back">Back to pharmacies</a>
+            </div>
+          </aside>
+
+          <!-- Right column: searchable, filterable medicine stock -->
           <div class="info-box">
-            <h2>Medicines Available Here</h2>
-
-            <div class="med-row">
+            <div class="stock-header">
               <div>
-                <h3>Paracetamol 500mg</h3>
-                <span class="stock in-stock">In stock</span>
+                <h2>Medicines Available Here</h2>
+                <p id="stock-summary" class="muted-note">Showing medicines</p>
               </div>
-              <span class="med-price">ETB 15</span>
-              <a href="medicine-details.html" class="btn">View</a>
             </div>
 
-            <div class="med-row">
-              <div>
-                <h3>Ibuprofen 400mg</h3>
-                <span class="stock in-stock">In stock</span>
+            <div class="stock-controls">
+              <input
+                type="search"
+                id="med-search"
+                placeholder="Search medicine in this pharmacy..."
+                aria-label="Search medicine in this pharmacy"
+              >
+
+              <div class="filter-pills" role="group" aria-label="Filter medicines">
+                <button type="button" class="filter-pill active" data-filter="all">All</button>
+                <button type="button" class="filter-pill" data-filter="in-stock">In Stock</button>
+                <button type="button" class="filter-pill" data-filter="out-stock">Out of Stock</button>
+                <button type="button" class="filter-pill" data-filter="rx">Prescription</button>
               </div>
-              <span class="med-price">ETB 20</span>
-              <a href="medicine-details.html" class="btn">View</a>
             </div>
 
-            <div class="med-row">
-              <div>
-                <h3>Amoxicillin 500mg</h3>
-                <span class="stock out-stock">Out of stock</span>
-              </div>
-              <span class="med-price">ETB 40</span>
-              <a href="medicine-details.html" class="btn">View</a>
-            </div>
+            <div id="medicine-list" class="med-list"></div>
           </div>
 
         </div>
@@ -97,8 +112,21 @@
     </div>
   </footer>
 
-    <script src="../js/data.js"></script>
+  <div id="phone-modal" class="phone-modal" hidden>
+  <div class="phone-modal-box">
+    <h3 id="modal-pharmacy-name">Pharmacy</h3>
+    <p id="modal-phone-number">+251 911 234567</p>
+    <div class="phone-modal-actions">
+      <button type="button" id="modal-copy-btn" class="btn">Copy Number</button>
+      <button type="button" id="modal-close-btn" class="btn btn-back">Close</button>
+    </div>
+  </div>
+</div>
+
+  <div id="details-toast" class="details-toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/data.js"></script>
   <script src="../js/main.js"></script>
-  
+  <script src="../js/pharmacy-details.js"></script>
 </body>
 </html>

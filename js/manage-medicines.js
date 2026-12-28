@@ -1,5 +1,6 @@
 const MEDICINES_STORAGE_KEY = "medifind_medicines";
-
+const MEDICINE_OVERRIDES_KEY = "medifind_medicine_overrides";
+const DELETED_MEDICINES_KEY = "medifind_deleted_medicines";
 function loadMedicines() {
   const saved = localStorage.getItem(MEDICINES_STORAGE_KEY);
   return saved ? JSON.parse(saved) : [];
@@ -9,13 +10,89 @@ function saveMedicines(medicines) {
   localStorage.setItem(MEDICINES_STORAGE_KEY, JSON.stringify(medicines));
 }
 
-function showNotice(id) {
-  const notice = document.getElementById(id);
-  if (!notice) return;
-  notice.style.display = "block";
-  notice.scrollIntoView({ behavior: "smooth", block: "center" });
+function applySavedChanges() {
+
+    const overrides = JSON.parse(
+        localStorage.getItem(MEDICINE_OVERRIDES_KEY) || "{}"
+    );
+
+    const deleted = JSON.parse(
+        localStorage.getItem(DELETED_MEDICINES_KEY) || "[]"
+    );
+
+    document.querySelectorAll(".table-box table tbody tr").forEach(row => {
+
+        const nameCell = row.children[0];
+        if (!nameCell) return;
+
+        const originalName = nameCell.textContent.trim();
+        row.dataset.originalName = originalName;
+
+        // Keep deleted medicines hidden after refreshing
+        if (deleted.includes(originalName)) {
+            row.remove();
+            return;
+        }
+
+        // Restore previously saved changes
+        const saved = overrides[originalName];
+
+        if (saved) {
+
+            const link = nameCell.querySelector("a");
+
+            if (link) {
+                link.textContent = saved.name;
+            } else {
+                nameCell.textContent = saved.name;
+            }
+
+            row.children[2].textContent = `ETB ${saved.price}`;
+
+            const badge = row.querySelector(".status");
+
+            if (badge) {
+                const isOut = saved.status === "out-of-stock";
+
+                badge.textContent = isOut ? "Out of stock" : "Available";
+
+                badge.className = `status ${
+                    isOut ? "inactive-status" : "active-status"
+                }`;
+            }
+        }
+    });
 }
 
+let noticeTimer;
+
+function showNotice(id) {
+  const saved = document.getElementById("saved-notice");
+  const deleted = document.getElementById("deleted-notice");
+  if (saved) saved.style.display = "none";
+  if (deleted) deleted.style.display = "none";
+
+  const notice = document.getElementById(id);
+  if (!notice) return;
+
+  notice.style.display = "block";
+
+  // Auto-hide after 3.5 seconds
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => {
+    notice.style.display = "none";
+  }, 3500);
+}
+
+// Make the "Dismiss" links close the popup immediately
+document.querySelectorAll("#saved-notice a, #deleted-notice a").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const popup = link.closest(".dash-box");
+    if (popup) popup.style.display = "none";
+    clearTimeout(noticeTimer);
+  });
+});
 function wireRowActions(row) {
   const nameCell = row.children[0];
   const priceCell = row.children[2];
@@ -50,6 +127,26 @@ function wireRowActions(row) {
         badge.textContent = isOut ? "Out of stock" : "Available";
         badge.className = `status ${isOut ? "inactive-status" : "active-status"}`;
       }
+
+      if (!row.dataset.medId) {
+
+    const originalName = row.dataset.originalName;
+
+    const overrides = JSON.parse(
+        localStorage.getItem(MEDICINE_OVERRIDES_KEY) || "{}"
+    );
+
+    overrides[originalName] = {
+        name: newName,
+        price: newPrice,
+        status: isOut ? "out-of-stock" : "available"
+    };
+
+    localStorage.setItem(
+        MEDICINE_OVERRIDES_KEY,
+        JSON.stringify(overrides)
+    );
+}
 
       const stored = loadMedicines();
       const idx = stored.findIndex((m) => m.id === Number(row.dataset.medId));

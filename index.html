@@ -27,7 +27,7 @@
 
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
-
+<script src="js/search.js"></script>
 
   <main>
 
@@ -38,13 +38,13 @@
           <h1>Find Medicines. Compare Prices. Find Nearby Pharmacies.</h1>
           <p>Your trusted medicine finder in Ethiopia.</p>
 
-          <form class="search-box" action="pages/medicine-page.html" method="get">
-            <input type="search" name="q"
-                   placeholder="Search medicine name..."
-                   aria-label="Medicine name"
-                   list="medicine-suggestions"
-                   required>
-
+          <form id="homeSearchForm">
+    <input
+        type="text"
+        id="homeSearch"
+        placeholder="Search for a medicine..."
+        required
+    >
             <datalist id="medicine-suggestions">
               <option value="Paracetamol">
               <option value="Ibuprofen">
@@ -53,12 +53,12 @@
               <option value="Aspirin">
             </datalist>
 
-            <select name="city" aria-label="City">
-              <option value="">All cities</option>
-              <option value="Addis Ababa">Addis Ababa</option>
-              <option value="Adama">Adama</option>
-              <option value="Bahir Dar">Bahir Dar</option>
-            </select>
+            <select id="homeCity">
+        <option value="">All Cities</option>
+        <option value="Addis Ababa">Addis Ababa</option>
+        <option value="Bahir Dar">Bahir Dar</option>
+        <option value="Adama">Adama</option>
+    </select>
 
             <button type="submit" class="btn">Find Medicine</button>
           </form>
@@ -211,6 +211,6 @@
 
     <script src="js/data.js"></script>
   <script src="js/main.js"></script>
-
+<script src="js/index.js"></script>
 </body>
 </html>
