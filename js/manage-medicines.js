@@ -1,0 +1,152 @@
+const MEDICINES_STORAGE_KEY = "medifind_medicines";
+
+function loadMedicines() {
+  const saved = localStorage.getItem(MEDICINES_STORAGE_KEY);
+  return saved ? JSON.parse(saved) : [];
+}
+
+function saveMedicines(medicines) {
+  localStorage.setItem(MEDICINES_STORAGE_KEY, JSON.stringify(medicines));
+}
+
+function showNotice(id) {
+  const notice = document.getElementById(id);
+  if (!notice) return;
+  notice.style.display = "block";
+  notice.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function wireRowActions(row) {
+  const nameCell = row.children[0];
+  const priceCell = row.children[2];
+  const statusCell = row.children[3];
+
+  const editForm = row.querySelector("details form.dash-form");
+  if (editForm) {
+    editForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const nameInput = editForm.querySelector('input[type="text"]');
+      const priceInput = editForm.querySelector('input[type="number"]');
+      const statusSelect = editForm.querySelector("select");
+
+      const newName = nameInput ? nameInput.value.trim() : nameCell.innerText.trim();
+      const newPrice = priceInput ? Number(priceInput.value) : 0;
+      const isOut = statusSelect
+        ? statusSelect.value.toLowerCase().includes("out")
+        : false;
+
+      const link = nameCell ? nameCell.querySelector("a") : null;
+      if (link) {
+        link.textContent = newName;
+      } else if (nameCell) {
+        nameCell.textContent = newName;
+      }
+
+      if (priceCell) priceCell.textContent = `ETB ${newPrice}`;
+
+      const badge = statusCell ? statusCell.querySelector(".status") : null;
+      if (badge) {
+        badge.textContent = isOut ? "Out of stock" : "Available";
+        badge.className = `status ${isOut ? "inactive-status" : "active-status"}`;
+      }
+
+      const stored = loadMedicines();
+      const idx = stored.findIndex((m) => m.id === Number(row.dataset.medId));
+      if (idx !== -1) {
+        stored[idx].name = newName;
+        stored[idx].price = newPrice;
+        stored[idx].status = isOut ? "out-of-stock" : "available";
+        saveMedicines(stored);
+      }
+
+      const details = editForm.closest("details");
+      if (details) details.removeAttribute("open");
+      showNotice("saved-notice");
+    });
+  }
+
+  const deleteForm = row.querySelector("details form:not(.dash-form)");
+  if (deleteForm) {
+    deleteForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const medId = Number(row.dataset.medId);
+      const medName = nameCell ? nameCell.innerText.trim() : "";
+
+      row.remove();
+
+      const filtered = loadMedicines().filter((m) =>
+        medId ? m.id !== medId : m.name !== medName
+      );
+      saveMedicines(filtered);
+
+      showNotice("deleted-notice");
+    });
+  }
+}
+
+function appendStoredMedicines() {
+  const firstTbody = document.querySelector(".table-box table tbody");
+  if (!firstTbody) return;
+
+  const existingNames = new Set(
+    Array.from(document.querySelectorAll("table tbody tr")).map((tr) =>
+      tr.children[0] ? tr.children[0].innerText.trim().toLowerCase() : ""
+    )
+  );
+
+  const stored = loadMedicines();
+  stored.forEach((med) => {
+    if (!med || !med.name || existingNames.has(med.name.toLowerCase())) return;
+
+    const isOut = med.status === "out-of-stock";
+    const tr = document.createElement("tr");
+    tr.dataset.medId = med.id;
+    tr.innerHTML = `
+      <td><a href="medicine-details.html">${med.name}</a></td>
+      <td>${med.category || "Other"}</td>
+      <td>ETB ${Number(med.price) || 0}</td>
+      <td>
+      <span class="status ${isOut ? "inactive-status" : "active-status"}">${isOut ? "Out of stock" : "Available"}
+      </span>
+      </td>
+      <td>
+        <details>
+          <summary class="small-btn">Edit</summary>
+          <form class="dash-form" action="#saved-notice">
+            <div class="form-row">
+            <label>Medicine Name</label>
+            <input type="text" value="${med.name}" required>
+            </div>
+            <div class="form-row">
+            <label>Price (ETB)</label>
+            <input type="number" value="${Number(med.price) || 0}" min="0" required>
+            </div>
+            <div class="form-row">
+            <label>Availability</label>
+            <select>
+            <option value="available" ${!isOut ? "selected" : ""}>Available</option>
+            <option value="out-of-stock" ${isOut ? "selected" : ""}>Out of stock</option>
+            </select>
+            </div>
+            <div class="form-buttons">
+            <button type="submit" class="btn">Save Changes</button>
+            </div>
+          </form>
+        </details>
+        <details>
+          <summary class="small-btn delete-btn">Delete</summary>
+          <form action="#deleted-notice">
+            <p>Remove <strong>${med.name}</strong> from stock?</p>
+            <button type="submit" class="small-btn delete-btn">Confirm Delete</button>
+          </form>
+        </details>
+      </td>
+    `;
+    firstTbody.prepend(tr);
+  });
+}
+
+appendStoredMedicines();
+document.querySelectorAll("table tbody tr").forEach(wireRowActions);
