@@ -9,13 +9,35 @@ function saveMedicines(medicines) {
   localStorage.setItem(MEDICINES_STORAGE_KEY, JSON.stringify(medicines));
 }
 
+let noticeTimer;
+
 function showNotice(id) {
+  const saved = document.getElementById("saved-notice");
+  const deleted = document.getElementById("deleted-notice");
+  if (saved) saved.style.display = "none";
+  if (deleted) deleted.style.display = "none";
+
   const notice = document.getElementById(id);
   if (!notice) return;
+
   notice.style.display = "block";
-  notice.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  // Auto-hide after 3.5 seconds
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => {
+    notice.style.display = "none";
+  }, 3500);
 }
 
+// Make the "Dismiss" links close the popup immediately
+document.querySelectorAll("#saved-notice a, #deleted-notice a").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const popup = link.closest(".dash-box");
+    if (popup) popup.style.display = "none";
+    clearTimeout(noticeTimer);
+  });
+});
 function wireRowActions(row) {
   const nameCell = row.children[0];
   const priceCell = row.children[2];

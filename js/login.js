@@ -2,7 +2,7 @@
 
 var ACCOUNTS = [
   { email: "admin@medifind.com",    password: "admin123",    role: "admin",    name: "Admin" },
-  { email: "medplus@medifind.com",  password: "pharmacy123", role: "pharmacy", name: "MedPlus Pharmacy" }
+  { email: "pharmacy@medifind.com",  password: "pharmacy123", role: "pharmacy", name: "MedPlus Pharmacy" }
 ];
 
 var DASHBOARDS = {
