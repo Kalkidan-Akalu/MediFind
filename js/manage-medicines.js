@@ -128,6 +128,26 @@ function wireRowActions(row) {
         badge.className = `status ${isOut ? "inactive-status" : "active-status"}`;
       }
 
+      if (!row.dataset.medId) {
+
+    const originalName = row.dataset.originalName;
+
+    const overrides = JSON.parse(
+        localStorage.getItem(MEDICINE_OVERRIDES_KEY) || "{}"
+    );
+
+    overrides[originalName] = {
+        name: newName,
+        price: newPrice,
+        status: isOut ? "out-of-stock" : "available"
+    };
+
+    localStorage.setItem(
+        MEDICINE_OVERRIDES_KEY,
+        JSON.stringify(overrides)
+    );
+}
+
       const stored = loadMedicines();
       const idx = stored.findIndex((m) => m.id === Number(row.dataset.medId));
       if (idx !== -1) {
