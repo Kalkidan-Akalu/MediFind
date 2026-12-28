@@ -241,3 +241,54 @@ button.small-btn {
     grid-template-columns: 1fr;
   }
 }
+/* Hide notices by default and style them as floating popups */
+#saved-notice,
+#deleted-notice {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  max-width: 340px;
+  margin: 0;
+  padding: 14px 18px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  animation: popupFadeIn 0.25s ease;
+}
+
+#saved-notice {
+  border-left: 5px solid #17683d;
+}
+
+#deleted-notice {
+  border-left: 5px solid #a32b1f;
+}
+
+#saved-notice p,
+#deleted-notice p {
+  margin: 0;
+  font-size: 14px;
+}
+
+#saved-notice a,
+#deleted-notice a {
+  display: inline-block;
+  margin-left: 8px;
+  font-weight: bold;
+  color: #0e7c86;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
