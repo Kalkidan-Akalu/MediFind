@@ -5,9 +5,62 @@ function loadMedicines() {
   const saved = localStorage.getItem(MEDICINES_STORAGE_KEY);
   return saved ? JSON.parse(saved) : [];
 }
-
 function saveMedicines(medicines) {
   localStorage.setItem(MEDICINES_STORAGE_KEY, JSON.stringify(medicines));
+}
+function applySavedChanges() {
+    const overrides = JSON.parse(
+        localStorage.getItem(MEDICINE_OVERRIDES_KEY) || "{}"  );
+    const deleted = JSON.parse(
+        localStorage.getItem(DELETED_MEDICINES_KEY) || "[]"
+    );
+    document.querySelectorAll(".table-box table tbody tr").forEach(row => {
+        const nameCell = row.children[0];
+        if (!nameCell) return;
+        const originalName = nameCell.textContent.trim();
+        row.dataset.originalName = originalName;
+        if (deleted.includes(originalName)) {
+          if (!medId) {
+
+    const deleted = JSON.parse(
+        localStorage.getItem(DELETED_MEDICINES_KEY) || "[]"
+    );
+
+    const originalName = row.dataset.originalName || medName;
+
+    if (!deleted.includes(originalName)) {
+        deleted.push(originalName);
+    }
+
+    localStorage.setItem(
+        DELETED_MEDICINES_KEY,
+        JSON.stringify(deleted)
+    );
+}
+            row.remove();
+            return;
+        }
+        const saved = overrides[originalName];
+        if (saved) {
+            const link = nameCell.querySelector("a");
+            if (link) {
+                link.textContent = saved.name;
+            } else {
+                nameCell.textContent = saved.name;
+            }
+            row.children[2].textContent = `ETB ${saved.price}`;
+            const badge = row.querySelector(".status");
+            if (badge) {
+                const isOut = saved.status === "out-of-stock";
+
+                badge.textContent = isOut ? "Out of stock" : "Available";
+
+                badge.className = `status ${
+                    isOut ? "inactive-status" : "active-status"
+                }`;
+            }
+        }
+    });
 }
 
 let noticeTimer;
@@ -23,7 +76,7 @@ function showNotice(id) {
 
   notice.style.display = "block";
 
-  // Auto-hide after 3.5 seconds
+
   clearTimeout(noticeTimer);
   noticeTimer = setTimeout(() => {
     notice.style.display = "none";
@@ -73,6 +126,26 @@ function wireRowActions(row) {
         badge.textContent = isOut ? "Out of stock" : "Available";
         badge.className = `status ${isOut ? "inactive-status" : "active-status"}`;
       }
+
+      if (!row.dataset.medId) {
+
+    const originalName = row.dataset.originalName;
+
+    const overrides = JSON.parse(
+        localStorage.getItem(MEDICINE_OVERRIDES_KEY) || "{}"
+    );
+
+    overrides[originalName] = {
+        name: newName,
+        price: newPrice,
+        status: isOut ? "out-of-stock" : "available"
+    };
+
+    localStorage.setItem(
+        MEDICINE_OVERRIDES_KEY,
+        JSON.stringify(overrides)
+    );
+}
 
       const stored = loadMedicines();
       const idx = stored.findIndex((m) => m.id === Number(row.dataset.medId));
@@ -171,5 +244,6 @@ function appendStoredMedicines() {
   });
 }
 
+applySavedChanges();
 appendStoredMedicines();
 document.querySelectorAll("table tbody tr").forEach(wireRowActions);
