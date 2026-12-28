@@ -636,7 +636,41 @@
         </p>
       </div>
     </section>
+<!-- Medicine Details Popup -->
+<div class="medicine-modal" id="medicineModal">
 
+    <div class="modal-content">
+
+        <button class="close-modal" id="closeModal">
+            &times;
+        </button>
+
+        <div class="modal-image" id="modalImage"></div>
+
+        <div class="modal-info">
+
+            <span class="modal-category" id="modalCategory"></span>
+
+            <h2 id="modalName"></h2>
+
+            <span class="med-type" id="modalType"></span>
+
+            <p id="modalDescription"></p>
+
+            <p id="modalPrescription"></p>
+
+            <h3 id="modalPrice"></h3>
+
+            <p class="modal-note">
+                Prices and availability are sample information.
+                Contact the pharmacy to confirm details.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
   </main>
 
   <footer class="footer">
@@ -670,6 +704,89 @@ backToTop.addEventListener("click", function() {
         behavior: "smooth"
     });
 });
+</script>
+<script>
+
+// Get popup elements
+const medicineModal = document.getElementById("medicineModal");
+const closeModal = document.getElementById("closeModal");
+
+// Select all medicine cards
+const medicineCards = document.querySelectorAll(".med");
+
+// When a medicine card is clicked
+medicineCards.forEach(function(card) {
+
+    card.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        // Get information from the clicked card
+        const name = card.querySelector("h3").textContent;
+        const type = card.querySelector(".med-type").textContent;
+        const description = card.querySelector("p").textContent;
+        const price = card.querySelector("strong").textContent;
+
+        // Get category
+        const category = card.closest(".cat-section")
+                             .querySelector("h2").textContent;
+
+        // Get prescription information
+        const prescription = card.querySelector(".rx");
+
+        // Get medicine image or emoji
+        const thumbnail = card.querySelector(".med-thumb");
+
+        // Display information
+        document.getElementById("modalName").textContent = name;
+        document.getElementById("modalType").textContent = type;
+        document.getElementById("modalDescription").textContent = description;
+        document.getElementById("modalPrice").textContent = price;
+        document.getElementById("modalCategory").textContent = category;
+
+        // Prescription information
+        document.getElementById("modalPrescription").textContent =
+            prescription ? "Prescription required" : "No prescription label listed";
+
+        // Display image or emoji
+        document.getElementById("modalImage").innerHTML = "";
+        const image = thumbnail.querySelector("img");
+
+        if (image) {
+            document.getElementById("modalImage").appendChild(
+                image.cloneNode(true)
+            );
+        } else {
+            document.getElementById("modalImage").textContent =
+                thumbnail.textContent;
+        }
+
+        // Show popup
+        medicineModal.style.display = "flex";
+
+    });
+
+});
+
+// Close popup with close button
+closeModal.addEventListener("click", function() {
+    medicineModal.style.display = "none";
+});
+
+// Close when clicking outside popup
+medicineModal.addEventListener("click", function(event) {
+    if (event.target === medicineModal) {
+        medicineModal.style.display = "none";
+    }
+});
+
+// Close with Escape key
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        medicineModal.style.display = "none";
+    }
+});
+
 </script>
 </body>
 </html>
