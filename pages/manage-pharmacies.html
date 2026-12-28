@@ -18,6 +18,7 @@
         <a href="admin-dashboard.html">Dashboard</a>
         <a href="manage-pharmacies.html" class="active">Manage Pharmacies</a>
         <a href="manage-users.html">Manage Users</a>
+        <a href="help.html">FAQ</a>
         <a href="login.html">Logout</a>
       </nav>
     </aside>
@@ -25,14 +26,13 @@
     <main class="dash-main">
       <div class="dash-top">
         <h1>Manage Pharmacies</h1>
-        <p>Add, edit, or remove pharmacies.</p>
+        <p>Add, edit, or delete pharmacies.</p>
       </div>
 
-    
       <div class="dash-box">
-        <h2>Add Pharmacy</h2>
+        <h2 id="pharmacy-form-title">Add Pharmacy</h2>
 
-        <form class="dash-form">
+        <form class="dash-form" id="pharmacy-form">
           <div class="form-row">
             <label for="name">Pharmacy name</label>
             <input type="text" id="name" name="name" placeholder="e.g. MedPlus Pharmacy" required>
@@ -62,14 +62,23 @@
             <input type="text" id="hours" name="hours" placeholder="e.g. 8:00 AM - 10:00 PM">
           </div>
 
-          <button type="submit" class="btn">Add Pharmacy</button>
+          <div class="form-row">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" class="btn" id="pharmacy-save">Add Pharmacy</button>
+            <button type="button" class="btn btn-cancel" id="pharmacy-cancel" style="display: none;">Cancel</button>
+          </div>
         </form>
       </div>
 
-      <!-- pharmacy list -->
       <div class="dash-box">
         <h2>All Pharmacies</h2>
-
         <div class="table-box">
           <table>
             <thead>
@@ -78,51 +87,19 @@
                 <th>City</th>
                 <th>Area</th>
                 <th>Phone</th>
+                <th>Status</th>
                 <th>Action</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>MedPlus Pharmacy</td>
-                <td>Addis Ababa</td>
-                <td>Bole</td>
-                <td>+251 911 99234567</td>
-                <td>
-                  <button class="small-btn">Edit</button>
-                  <button class="small-btn delete-btn">Delete</button>
-                </td>
-              </tr>
-              <tr>
-                <td>HealthCare Pharmacy</td>
-                <td>Addis Ababa</td>
-                <td>Megenagna</td>
-                <td>+251 911 99765432</td>
-                <td>
-                  <button class="small-btn">Edit</button>
-                  <button class="small-btn delete-btn">Delete</button>
-                </td>
-              </tr>
-              <tr>
-                <td>LifeCare Pharmacy</td>
-                <td>Adama</td>
-                <td>Piassa</td>
-                <td>+251 911 9987654</td>
-                <td>
-                  <button class="small-btn">Edit</button>
-                  <button class="small-btn delete-btn">Delete</button>
-                </td>
-              </tr>
-            </tbody>
+            <tbody id="pharmacy-body"></tbody>
           </table>
         </div>
       </div>
     </main>
 
   </div>
-  
+
   <script src="../js/data.js"></script>
-  <script src="../js/main.js"></script>
-
-
+  <script src="../js/admin.js"></script>
 </body>
 </html>
