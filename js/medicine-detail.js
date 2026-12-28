@@ -1,134 +1,97 @@
 
-const medicines = [
-    {
-        id: "paracetamol",
-        name: "Paracetamol",
-        strength: "500mg",
-        category: "Pain Relief",
-        image: "../images/paracetamol.jpg",
-        price: "15 ETB",
-        description: "Paracetamol is a medicine commonly used to relieve pain and reduce fever.",
-        uses: "Commonly used for headaches, toothaches, and fever.",
-        form: "Tablet",
-        pharmacies: [
-            { name: "MedPlus Pharmacy", location: "Bole", price: "15 ETB", availability: "Available" },
-            { name: "HealthCare Pharmacy", location: "Megenagna", price: "17 ETB", availability: "Available" }
-        ]
-    },
 
-    {
-        id: "ibuprofen",
-        name: "Ibuprofen",
-        strength: "400mg",
-        category: "Pain Relief",
-        image: "../images/ibuprofen.png",
-        price: "20 ETB",
-        description: "Ibuprofen is a non-steroidal anti-inflammatory medicine.",
-        uses: "Used to relieve pain, inflammation, and fever.",
-        form: "Tablet",
-        pharmacies: [
-            { name: "LifeCare Pharmacy", location: "Piassa", price: "20 ETB", availability: "Available" },
-            { name: "MedPlus Pharmacy", location: "Bole", price: "22 ETB", availability: "Available" }
-        ]
-    },
-
-    {
-        id: "vitamin-c",
-        name: "Vitamin C",
-        strength: "1000mg",
-        category: "Vitamins",
-        image: "../images/vitamin-c.png",
-        price: "30 ETB",
-        description: "Vitamin C is a vitamin that supports normal body functions.",
-        uses: "Helps support normal immune system function.",
-        form: "Tablet",
-        pharmacies: [
-            { name: "HealthCare Pharmacy", location: "Megenagna", price: "30 ETB", availability: "Available" },
-            { name: "LifeCare Pharmacy", location: "Piassa", price: "32 ETB", availability: "Available" }
-        ]
-    },
-
-    {
-        id: "amoxicillin",
-        name: "Amoxicillin",
-        strength: "500mg",
-        category: "Antibiotics",
-        image: "../images/amoxicillin.png",
-        price: "40 ETB",
-        description: "Amoxicillin is a prescription antibiotic used to treat certain bacterial infections.",
-        uses: "Treats certain infections caused by bacteria when prescribed by a healthcare professional.",
-        form: "Capsule",
-        pharmacies: [
-            { name: "MedPlus Pharmacy", location: "Bole", price: "40 ETB", availability: "Available" },
-            { name: "LifeCare Pharmacy", location: "Piassa", price: "42 ETB", availability: "Available" }
-        ]
-    }
-];
+const backToTop = document.getElementById("backToTop");
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 300) {
+        backToTop.style.display = "block";
+    } else {
+        backToTop.style.display = "none";  }
+});
+backToTop.addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
 
 
-// Get the medicine ID from the URL
-const params = new URLSearchParams(window.location.search);
+// Get popup elements
+const medicineModal = document.getElementById("medicineModal");
+const closeModal = document.getElementById("closeModal");
 
-const medicineId = params.get("id");
+// Select all medicine cards
+const medicineCards = document.querySelectorAll(".med");
 
-// Find the selected medicine
-const medicine = medicines.find(item => item.id === medicineId);
+// When a medicine card is clicked
+medicineCards.forEach(function(card) {
 
-// Display medicine information
-if (medicine) {
+    card.addEventListener("click", function(event) {
 
-    document.getElementById("medicine-image").src =
-        medicine.image;
+        event.preventDefault();
 
-    document.getElementById("medicine-name").textContent =
-        medicine.name;
+        // Get information from the clicked card
+        const name = card.querySelector("h3").textContent;
+        const type = card.querySelector(".med-type").textContent;
+        const description = card.querySelector("p").textContent;
+        const price = card.querySelector("strong").textContent;
 
-    document.getElementById("medicine-strength").textContent =
-        medicine.strength;
+        // Get category
+        const category = card.closest(".cat-section")
+                             .querySelector("h2").textContent;
 
-    document.getElementById("medicine-category").textContent =
-        medicine.category;
+        // Get prescription information
+        const prescription = card.querySelector(".rx");
 
-    document.getElementById("medicine-price").textContent =
-        medicine.price;
+        // Get medicine image or emoji
+        const thumbnail = card.querySelector(".med-thumb");
 
-    document.getElementById("medicine-description").textContent =
-        medicine.description;
+        // Display information
+        document.getElementById("modalName").textContent = name;
+        document.getElementById("modalType").textContent = type;
+        document.getElementById("modalDescription").textContent = description;
+        document.getElementById("modalPrice").textContent = price;
+        document.getElementById("modalCategory").textContent = category;
 
-    document.getElementById("medicine-uses").textContent =
-        medicine.uses;
+        // Prescription information
+        document.getElementById("modalPrescription").textContent =
+            prescription ? "Prescription required" : "No prescription label listed";
 
-    document.getElementById("medicine-form").textContent =
-        "Form: " + medicine.form;
+        // Display image or emoji
+        document.getElementById("modalImage").innerHTML = "";
+        const image = thumbnail.querySelector("img");
 
-    // Display pharmacy information
-    const pharmacyList = document.getElementById("pharmacy-list");
+        if (image) {
+            document.getElementById("modalImage").appendChild(
+                image.cloneNode(true)
+            );
+        } else {
+            document.getElementById("modalImage").textContent =
+                thumbnail.textContent;
+        }
 
-    medicine.pharmacies.forEach(pharmacy => {
+        // Show popup
+        medicineModal.style.display = "flex";
 
-        const card = document.createElement("div");
-
-        card.className = "pharmacy-card";
-
-        const name = document.createElement("h3");
-        name.textContent = pharmacy.name;
-
-        const location = document.createElement("p");
-        location.textContent = "Location: " + pharmacy.location;
-
-        const price = document.createElement("p");
-        price.textContent = "Price: " + pharmacy.price;
-
-        const availability = document.createElement("p");
-        availability.textContent = "Status: " + pharmacy.availability;
-
-        card.append(name, location, price, availability);
-
-        pharmacyList.appendChild(card);
     });
 
-} else {
+});
 
-    document.querySelector(".details-container").textContent =
-        "Medicine not found. Please return to the Medicines page.";
-}
+// Close popup with close button
+closeModal.addEventListener("click", function() {
+    medicineModal.style.display = "none";
+});
+
+// Close when clicking outside popup
+medicineModal.addEventListener("click", function(event) {
+    if (event.target === medicineModal) {
+        medicineModal.style.display = "none";
+    }
+});
+
+// Close with Escape key
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        medicineModal.style.display = "none";
+    }
+});
+
