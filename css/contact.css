@@ -1,0 +1,125 @@
+/* Contact page styles (only affects <body class="contact">) */
+
+.contact .contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* left: info card */
+.contact .contact-info {
+  padding: 30px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #0b5560, #0e7c86);
+  color: white;
+}
+
+.contact .contact-info h2 {
+  margin: 0 0 6px;
+  color: white;
+}
+
+.contact .contact-info .sub {
+  margin: 0 0 24px;
+  color: #cdeeee;
+}
+
+.contact .info-item {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.contact .info-icon {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  font-size: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.contact .info-item h3 {
+  margin: 0 0 2px;
+  font-size: 16px;
+  color: white;
+}
+
+.contact .info-item p {
+  margin: 0;
+  color: #e3f4f4;
+  font-size: 15px;
+}
+
+/* right: form card */
+.contact .contact-form-box {
+  padding: 30px;
+  border: 1px solid #d5e8e9;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 8px 22px rgba(11, 85, 96, 0.08);
+}
+
+.contact .contact-form-box h2 {
+  margin: 0 0 20px;
+}
+
+.contact .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.contact .form-group {
+  margin-bottom: 16px;
+}
+
+.contact label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  color: #15323a;
+}
+
+.contact input,
+.contact select,
+.contact textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #bcd6d8;
+  border-radius: 8px;
+  background: #f7fcfc;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.contact textarea {
+  resize: vertical;
+}
+
+.contact input:focus,
+.contact select:focus,
+.contact textarea:focus {
+  outline: none;
+  border-color: #0e7c86;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(14, 124, 134, 0.18);
+}
+
+.contact button.btn {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: bold;
+}
+
+@media (max-width: 800px) {
+  .contact .contact-grid,
+  .contact .form-row {
+    grid-template-columns: 1fr;
+  }
+}

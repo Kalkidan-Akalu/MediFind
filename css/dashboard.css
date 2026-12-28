@@ -3,6 +3,7 @@
 .dashboard {
   display: flex;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 /* sidebar */
@@ -36,6 +37,8 @@
   flex: 1;
   padding: 25px;
   background-color: #f9fcfc;
+  min-width: auto;
+  overflow-x: visible;
 }
 
 .dash-top {
@@ -44,6 +47,40 @@
 
 .dash-top h1 {
   margin-bottom: 5px;
+}
+
+.cat-jump-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  background-color: white;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.cat-pill {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: #eaf5fa;
+  color: #064653;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cat-pill:hover,
+.cat-pill.active {
+  background-color: #0e7c86;
+  color: white;
 }
 
 /* stat cards */
