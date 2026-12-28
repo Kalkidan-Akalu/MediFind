@@ -6,6 +6,7 @@
   <title>Medicines - MediFind</title>
  <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/medicines.css">
+
 </head>
 <body class="medicines-page">
 
@@ -226,7 +227,7 @@
             </a>
 
             <a href="medicine-details.html" class="med">
-              <span class="med-thumb">🌿</span>
+              <span class="med-thumb"><img src="../images/Loratadine 10mg.png" alt="loratadine 10mg"></span>
               <h3>Loratadine 10mg</h3>
               <span class="med-type">Tablets</span>
               <p>Antihistamine for hay fever and itching.</p>
@@ -636,7 +637,41 @@
         </p>
       </div>
     </section>
+<!-- Medicine Details Popup -->
+<div class="medicine-modal" id="medicineModal">
 
+    <div class="modal-content">
+
+        <button class="close-modal" id="closeModal">
+            &times;
+        </button>
+
+        <div class="modal-image" id="modalImage"></div>
+
+        <div class="modal-info">
+
+            <span class="modal-category" id="modalCategory"></span>
+
+            <h2 id="modalName"></h2>
+
+            <span class="med-type" id="modalType"></span>
+
+            <p id="modalDescription"></p>
+
+            <p id="modalPrescription"></p>
+
+            <h3 id="modalPrice"></h3>
+
+            <p class="modal-note">
+                Prices and availability are sample information.
+                Contact the pharmacy to confirm details.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
   </main>
 
   <footer class="footer">
@@ -655,21 +690,7 @@
   <button class="back-to-top" id="backToTop">
     ↑ Back to Top
 </button>
- <script>
-
-const backToTop = document.getElementById("backToTop");
-window.addEventListener("scroll", function() {
-    if (window.scrollY > 300) {
-        backToTop.style.display = "block";
-    } else {
-        backToTop.style.display = "none";  }
-});
-backToTop.addEventListener("click", function() {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
-</script>
+ 
+<script src="../js/medicine-detail.js"></script>
 </body>
 </html>
