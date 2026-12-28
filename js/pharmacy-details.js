@@ -1,6 +1,6 @@
 const PHARMACIES_DATA = [
   {
-    id: "medplus",
+    id: "medplus-bole-addis-ababa",
     name: "MedPlus Pharmacy",
     area: "Bole",
     city: "Addis Ababa",
@@ -18,14 +18,14 @@ const PHARMACIES_DATA = [
     ]
   },
   {
-    id: "healthcare",
+    id: "healthcare-megenagna-addis-ababa",
     name: "HealthCare Pharmacy",
     area: "Megenagna",
     city: "Addis Ababa",
     rating: "★ 4.7 (860 reviews)",
     phone: "+251 911 765432",
-    hoursText: "7:30 AM - 11:00 PM",
-    openHour: 7.5,
+    hoursText: "8:00 AM - 11:00 PM",
+    openHour: 8,
     closeHour: 23,
     services: ["Blood Pressure Check", "Insulin Storage", "Insurance Accepted"],
     medicines: [
@@ -36,14 +36,14 @@ const PHARMACIES_DATA = [
     ]
   },
   {
-    id: "lifecare",
+    id: "lifecare-piassa-addis-ababa",
     name: "LifeCare Pharmacy",
     area: "Piassa",
     city: "Addis Ababa",
     rating: "★ 4.3 (540 reviews)",
     phone: "+251 911 987654",
-    hoursText: "8:30 AM - 9:00 PM",
-    openHour: 8.5,
+    hoursText: "8:00 AM - 9:00 PM",
+    openHour: 8,
     closeHour: 21,
     services: ["Pediatric Care", "First Aid Kits", "Walk-in Consult"],
     medicines: [
@@ -52,12 +52,121 @@ const PHARMACIES_DATA = [
       { name: "Amlodipine 5mg", type: "Tablets", price: 130, inStock: true, rx: true },
       { name: "Hydrocortisone Cream 1%", type: "Cream", price: 160, inStock: false, rx: false }
     ]
+  },
+  {
+    id: "citymed-mexico-square-addis-ababa",
+    name: "CityMed Pharmacy",
+    area: "Mexico Square",
+    city: "Addis Ababa",
+    rating: "★ 4.6 (710 reviews)",
+    phone: "+251 911 345678",
+    hoursText: "8:00 AM - 10:00 PM",
+    openHour: 8,
+    closeHour: 22,
+    services: ["Prescription Review", "Cold Chain Storage", "Walk-in Consult"],
+    medicines: [
+      { name: "Ibuprofen 400mg", type: "Tablets", price: 185, inStock: true, rx: false },
+      { name: "Omeprazole 20mg", type: "Capsules", price: 170, inStock: true, rx: false },
+      { name: "Ciprofloxacin 500mg", type: "Tablets", price: 220, inStock: false, rx: true }
+    ]
+  },
+  {
+    id: "wellcare-cmc-addis-ababa",
+    name: "WellCare Pharmacy",
+    area: "CMC",
+    city: "Addis Ababa",
+    rating: "★ 4.4 (490 reviews)",
+    phone: "+251 911 456789",
+    hoursText: "8:00 AM - 9:00 PM",
+    openHour: 8,
+    closeHour: 21,
+    services: ["Delivery Available", "Vitamins & Supplements", "Blood Pressure Check"],
+    medicines: [
+      { name: "Vitamin D3 1000 IU", type: "Capsules", price: 600, inStock: true, rx: false },
+      { name: "Loratadine 10mg", type: "Tablets", price: 90, inStock: true, rx: false },
+      { name: "Losartan 50mg", type: "Tablets", price: 160, inStock: true, rx: true }
+    ]
+  },
+  {
+    id: "mediplus-kebele-14-bahir-dar",
+    name: "MediPlus Pharmacy",
+    area: "Kebele 14",
+    city: "Bahir Dar",
+    rating: "★ 4.5 (320 reviews)",
+    phone: "+251 911 567890",
+    hoursText: "8:00 AM - 9:00 PM",
+    openHour: 8,
+    closeHour: 21,
+    services: ["Prescription Review", "First Aid Kits"],
+    medicines: [
+      { name: "Paracetamol 500mg", type: "Tablets", price: 95, inStock: true, rx: false },
+      { name: "Oral Rehydration Salts (ORS)", type: "Sachets", price: 25, inStock: true, rx: false },
+      { name: "Metronidazole 400mg", type: "Tablets", price: 90, inStock: false, rx: true }
+    ]
+  },
+  {
+    id: "healthplus-papyrus-road-bahir-dar",
+    name: "HealthPlus Pharmacy",
+    area: "Papyrus Road",
+    city: "Bahir Dar",
+    rating: "★ 4.6 (410 reviews)",
+    phone: "+251 911 678901",
+    hoursText: "7:30 AM - 10:00 PM",
+    openHour: 7.5,
+    closeHour: 22,
+    services: ["Early Opening", "Diabetes Care", "Consult Desk"],
+    medicines: [
+      { name: "Blood Glucose Test Strips (50)", type: "Supplies", price: 900, inStock: true, rx: false },
+      { name: "Atenolol 50mg", type: "Tablets", price: 100, inStock: true, rx: true },
+      { name: "Cough Syrup 100ml", type: "Syrup", price: 140, inStock: true, rx: false }
+    ]
+  },
+  {
+    id: "lifeplus-main-road-adama",
+    name: "LifePlus Pharmacy",
+    area: "Main Road",
+    city: "Adama",
+    rating: "★ 4.2 (275 reviews)",
+    phone: "+251 911 789012",
+    hoursText: "8:00 AM - 9:00 PM",
+    openHour: 8,
+    closeHour: 21,
+    services: ["Walk-in Consult", "Antiseptics & Bandages"],
+    medicines: [
+      { name: "Aspirin 100mg", type: "Tablets", price: 150, inStock: true, rx: false },
+      { name: "Adhesive Bandages (box)", type: "Supplies", price: 60, inStock: true, rx: false },
+      { name: "Amoxicillin 500mg", type: "Capsules", price: 245, inStock: false, rx: true }
+    ]
+  },
+  {
+    id: "carefirst-bus-station-area-adama",
+    name: "CareFirst Pharmacy",
+    area: "Bus Station Area",
+    city: "Adama",
+    rating: "★ 4.5 (390 reviews)",
+    phone: "+251 911 890123",
+    hoursText: "8:00 AM - 10:00 PM",
+    openHour: 8,
+    closeHour: 22,
+    services: ["Travel Health Kit", "Pediatric Care", "Delivery Available"],
+    medicines: [
+      { name: "Loperamide 2mg", type: "Capsules", price: 80, inStock: true, rx: false },
+      { name: "Zinc Dispersible Tablets 20mg", type: "Tablets", price: 70, inStock: true, rx: false },
+      { name: "Diclofenac Gel 1%", type: "Gel", price: 230, inStock: true, rx: false }
+    ]
   }
 ];
 
 let currentPharmacy = PHARMACIES_DATA[0];
 let activeFilter = "all";
 let toastTimer;
+
+function slugifyPharmacy(name, locationText) {
+  return `${name} ${locationText}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 
 function showToast(message) {
   const toast = document.getElementById("details-toast");
@@ -192,8 +301,23 @@ function renderMedicines() {
   revealMedicineRows();
 }
 
-function selectPharmacy(id) {
-  const found = PHARMACIES_DATA.find((p) => p.id === id) || PHARMACIES_DATA[0];
+function findPharmacyMatch(requestedId, requestedName) {
+  if (requestedId) {
+    const byId = PHARMACIES_DATA.find((p) => p.id === requestedId);
+    if (byId) return byId;
+  }
+
+  if (requestedName) {
+    const target = requestedName.trim().toLowerCase();
+    const byName = PHARMACIES_DATA.find((p) => p.name.toLowerCase() === target);
+    if (byName) return byName;
+  }
+
+  return PHARMACIES_DATA[0];
+}
+
+function selectPharmacy(id, fallbackName = "") {
+  const found = findPharmacyMatch(id, fallbackName);
   currentPharmacy = found;
 
   document.title = `${found.name} - MediFind`;
@@ -206,7 +330,10 @@ function selectPharmacy(id) {
   document.getElementById("pharmacy-phone").innerHTML = `<strong>Phone:</strong> ${found.phone}`;
 
   const callLink = document.getElementById("call-link");
-  if (callLink) callLink.href = `tel:${found.phone.replace(/\s+/g, "")}`;
+  if (callLink) {
+    callLink.href = "#call-pharmacy";
+    callLink.textContent = "Call Pharmacy";
+  }
 
   const servicesEl = document.getElementById("pharmacy-services");
   if (servicesEl) {
@@ -227,7 +354,8 @@ function selectPharmacy(id) {
 document.addEventListener("DOMContentLoaded", () => {
   const params = new URLSearchParams(window.location.search);
   const requestedId = params.get("pharmacy");
-  selectPharmacy(requestedId || PHARMACIES_DATA[0].id);
+  const requestedName = params.get("name");
+  selectPharmacy(requestedId || PHARMACIES_DATA[0].id, requestedName || "");
 
   const searchInput = document.getElementById("med-search");
   if (searchInput) {
@@ -250,9 +378,52 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         await navigator.clipboard.writeText(phone);
       } catch (e) {
-        // Fallback if clipboard API is blocked on file://
+        // Ignore clipboard restrictions on file://
       }
       showToast(`Copied ${phone}`);
     });
   }
+
+  const callLink = document.getElementById("call-link");
+  const phoneModal = document.getElementById("phone-modal");
+  const modalName = document.getElementById("modal-pharmacy-name");
+  const modalPhone = document.getElementById("modal-phone-number");
+  const modalCopyBtn = document.getElementById("modal-copy-btn");
+  const modalCloseBtn = document.getElementById("modal-close-btn");
+
+  if (callLink && phoneModal) {
+    callLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      modalName.textContent = currentPharmacy.name;
+      modalPhone.textContent = currentPharmacy.phone;
+      phoneModal.hidden = false;
+    });
+  }
+
+  if (modalCloseBtn && phoneModal) {
+    modalCloseBtn.addEventListener("click", () => {
+      phoneModal.hidden = true;
+    });
+
+    phoneModal.addEventListener("click", (event) => {
+      if (event.target === phoneModal) phoneModal.hidden = true;
+    });
+  }
+
+  if (modalCopyBtn) {
+    modalCopyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(currentPharmacy.phone);
+      } catch (e) {
+        // Ignore clipboard restrictions on file://
+      }
+      showToast(`Copied ${currentPharmacy.phone}`);
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && phoneModal && !phoneModal.hidden) {
+      phoneModal.hidden = true;
+    }
+  });
 });
