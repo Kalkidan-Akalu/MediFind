@@ -29,13 +29,13 @@ var MEDICINES = [
     ["CareFirst Pharmacy", 240, false, 4.0] ] },
   { name: "Vitamin C 1000mg", image: "vitamin-c.png", sellers: [
     ["LifeCare Pharmacy", 300, true, 4.6], ["HealthPlus Pharmacy", 320, true, 4.3] ] },
-  { name: "Aspirin 100mg", emoji: "💊", sellers: [
+  { name: "Aspirin 100mg",  image: "Asprin.png", sellers: [
     ["MedPlus Pharmacy", 150, true, 4.2], ["MediPlus Pharmacy", 160, true, 4.0] ] },
-  { name: "Cetirizine 10mg", emoji: "🌿", sellers: [
+  { name: "Cetirizine 10mg", image: "Cetirizine.png", sellers: [
     ["CityMed Pharmacy", 80, true, 4.4], ["LifePlus Pharmacy", 85, true, 4.1] ] },
-  { name: "Omeprazole 20mg", emoji: "🍵", sellers: [
+  { name: "Omeprazole 20mg",image: "Omeprazole.png", sellers: [
     ["HealthCare Pharmacy", 170, true, 4.3], ["CareFirst Pharmacy", 175, false, 4.2] ] },
-  { name: "Cough Syrup 100ml", emoji: "🌡️", sellers: [
+  { name: "Cough Syrup 100ml", image: "Cough-syrup.png", sellers: [
     ["WellCare Pharmacy", 140, true, 4.1], ["HealthPlus Pharmacy", 145, true, 4.0] ] },
   { name: "Metformin 500mg", emoji: "🩸", sellers: [
     ["MedPlus Pharmacy", 110, true, 4.5], ["LifeCare Pharmacy", 115, true, 4.3] ] },
