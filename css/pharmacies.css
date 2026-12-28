@@ -12,10 +12,10 @@
 /* banner with the search bar */
 .pharmacy-banner {
   background-color: #0b5560;
-  background-image: linear-gradient(rgba(11, 85, 96, 0.88), rgba(11, 85, 96, 0.88)),
+  background-image: linear-gradient(rgba(11, 85, 96, 0.6), rgba(11, 85, 96, 0.6)),
                     url("../images/pharmacy-banner.png");
   background-size: cover;
-  background-position: center;
+  background-position: center bottom;
   color: white;
   padding: 50px 0;
 }
