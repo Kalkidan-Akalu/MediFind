@@ -5,52 +5,51 @@ function loadMedicines() {
   const saved = localStorage.getItem(MEDICINES_STORAGE_KEY);
   return saved ? JSON.parse(saved) : [];
 }
-
 function saveMedicines(medicines) {
   localStorage.setItem(MEDICINES_STORAGE_KEY, JSON.stringify(medicines));
 }
-
 function applySavedChanges() {
-
     const overrides = JSON.parse(
-        localStorage.getItem(MEDICINE_OVERRIDES_KEY) || "{}"
+        localStorage.getItem(MEDICINE_OVERRIDES_KEY) || "{}"  );
+    const deleted = JSON.parse(
+        localStorage.getItem(DELETED_MEDICINES_KEY) || "[]"
     );
+    document.querySelectorAll(".table-box table tbody tr").forEach(row => {
+        const nameCell = row.children[0];
+        if (!nameCell) return;
+        const originalName = nameCell.textContent.trim();
+        row.dataset.originalName = originalName;
+        if (deleted.includes(originalName)) {
+          if (!medId) {
 
     const deleted = JSON.parse(
         localStorage.getItem(DELETED_MEDICINES_KEY) || "[]"
     );
 
-    document.querySelectorAll(".table-box table tbody tr").forEach(row => {
+    const originalName = row.dataset.originalName || medName;
 
-        const nameCell = row.children[0];
-        if (!nameCell) return;
+    if (!deleted.includes(originalName)) {
+        deleted.push(originalName);
+    }
 
-        const originalName = nameCell.textContent.trim();
-        row.dataset.originalName = originalName;
-
-        // Keep deleted medicines hidden after refreshing
-        if (deleted.includes(originalName)) {
+    localStorage.setItem(
+        DELETED_MEDICINES_KEY,
+        JSON.stringify(deleted)
+    );
+}
             row.remove();
             return;
         }
-
-        // Restore previously saved changes
         const saved = overrides[originalName];
-
         if (saved) {
-
             const link = nameCell.querySelector("a");
-
             if (link) {
                 link.textContent = saved.name;
             } else {
                 nameCell.textContent = saved.name;
             }
-
             row.children[2].textContent = `ETB ${saved.price}`;
-
             const badge = row.querySelector(".status");
-
             if (badge) {
                 const isOut = saved.status === "out-of-stock";
 
@@ -77,7 +76,7 @@ function showNotice(id) {
 
   notice.style.display = "block";
 
-  // Auto-hide after 3.5 seconds
+
   clearTimeout(noticeTimer);
   noticeTimer = setTimeout(() => {
     notice.style.display = "none";
@@ -245,5 +244,6 @@ function appendStoredMedicines() {
   });
 }
 
+applySavedChanges();
 appendStoredMedicines();
 document.querySelectorAll("table tbody tr").forEach(wireRowActions);
