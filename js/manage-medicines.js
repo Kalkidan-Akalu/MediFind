@@ -1,5 +1,6 @@
 const MEDICINES_STORAGE_KEY = "medifind_medicines";
-
+const MEDICINE_OVERRIDES_KEY = "medifind_medicine_overrides";
+const DELETED_MEDICINES_KEY = "medifind_deleted_medicines";
 function loadMedicines() {
   const saved = localStorage.getItem(MEDICINES_STORAGE_KEY);
   return saved ? JSON.parse(saved) : [];
