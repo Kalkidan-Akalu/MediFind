@@ -7,11 +7,10 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/dashboard.css">
 </head>
-<body data-role="admin"></body>>
+<body>
 
   <div class="dashboard">
 
-    <!-- sidebar -->
     <aside class="sidebar">
       <a href="../index.html" class="logo">MediFind</a>
 
@@ -24,40 +23,33 @@
       </nav>
     </aside>
 
-    <!-- main area -->
     <main class="dash-main">
       <div class="dash-top">
         <h1>Admin Dashboard</h1>
         <p>Welcome, Admin</p>
       </div>
 
-      <!-- stat cards -->
       <div class="grid grid-4">
         <div class="stat-card">
-          <h2>25</h2>
+          <h2 id="stat-pharmacies">0</h2>
           <p>Pharmacies</p>
         </div>
-
         <div class="stat-card">
-          <h2>120</h2>
+          <h2 id="stat-active">0</h2>
+          <p>Active Pharmacies</p>
+        </div>
+        <div class="stat-card">
+          <h2 id="stat-medicines">0</h2>
           <p>Medicines</p>
         </div>
-
         <div class="stat-card">
-          <h2>340</h2>
-          <p>Customers</p>
-        </div>
-
-        <div class="stat-card">
-          <h2>5</h2>
-          <p>New this week</p>
+          <h2 id="stat-users">0</h2>
+          <p>Users</p>
         </div>
       </div>
 
-      <!-- recent pharmacies -->
       <div class="dash-box">
         <h2>Recent Pharmacies</h2>
-
         <div class="table-box">
           <table>
             <thead>
@@ -68,31 +60,11 @@
                 <th>Action</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>MedPlus Pharmacy</td>
-                <td>Addis Ababa</td>
-                <td><span class="status active-status">Active</span></td>
-                <td><a href="manage-pharmacies.html" class="small-btn">Edit</a></td>
-              </tr>
-              <tr>
-                <td>HealthCare Pharmacy</td>
-                <td>Addis Ababa</td>
-                <td><span class="status active-status">Active</span></td>
-                <td><a href="manage-pharmacies.html" class="small-btn">Edit</a></td>
-              </tr>
-              <tr>
-                <td>LifeCare Pharmacy</td>
-                <td>Adama</td>
-                <td><span class="status inactive-status">Inactive</span></td>
-                <td><a href="manage-pharmacies.html" class="small-btn">Edit</a></td>
-              </tr>
-            </tbody>
+            <tbody id="recent-body"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- QA -->
       <div class="dash-box">
         <h2>Quick Actions</h2>
         <a href="manage-pharmacies.html" class="btn">Manage Pharmacies</a>
@@ -103,8 +75,6 @@
   </div>
 
   <script src="../js/data.js"></script>
-  <script src="../js/main.js"></script>
-    <script src="../js/login.js"></script>
-  
+  <script src="../js/admin.js"></script>
 </body>
 </html>
