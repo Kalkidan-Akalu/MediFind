@@ -57,8 +57,7 @@ function showPharmacies() {
   matches.forEach(function (p) {
     const stock = countInStock(p.id);
     const stockText = stock === 0 ? "No medicines listed yet" : stock + " medicines in stock";
-    const mapLink = "https://www.google.com/maps/search/?api=1&query=" +
-      encodeURIComponent(p.name + " " + p.area + " " + p.city);
+   
 
     grid.innerHTML +=
       '<article class="pharmacy-item">' +
@@ -73,9 +72,8 @@ function showPharmacies() {
         '<p><span aria-hidden="true">📞</span> ' + cleanText(p.phone) + "</p>" +
         '<p><span aria-hidden="true">🕒</span> ' + cleanText(p.hours) + "</p>" +
         '<p class="stock-line">' + stockText + "</p>" +
-        '<div class="pharmacy-buttons">' +
+                '<div class="pharmacy-buttons">' +
           '<a href="pharmacy-details.html?id=' + p.id + '" class="btn">View Details</a>' +
-          '<a href="' + mapLink + '" target="_blank" rel="noopener" class="btn btn-outline">Directions</a>' +
         "</div>" +
       "</article>";
   });
